@@ -705,8 +705,6 @@ type LegalEntity struct {
 	RevocableTrust *bool `json:"revocable_trust,omitempty"`
 	// Unique identifier for the tax form associated with this legal entity. This identifier is assigned after successful consent to tax certification
 	TaxFormID *string `json:"tax_form_id,omitempty"`
-	// The full U.S. tax ID for a related entity; Must be provided with `EIN` tax ID type
-	TaxID *string `json:"tax_id,omitempty"`
 	// The last four characters of the related person's tax identifier; Masked/truncated to "last four" in most usage contexts to preserve data privacy.
 	TaxIDLastFour *string `json:"tax_id_last_four,omitempty"`
 	// The nature of the U.S. Tax ID indicated in the related tax_id field; Examples include ITIN, SSN, EIN.
@@ -930,13 +928,6 @@ func (o *LegalEntity) GetTaxFormID() *string {
 		return nil
 	}
 	return o.TaxFormID
-}
-
-func (o *LegalEntity) GetTaxID() *string {
-	if o == nil {
-		return nil
-	}
-	return o.TaxID
 }
 
 func (o *LegalEntity) GetTaxIDLastFour() *string {

@@ -42,3 +42,7 @@ The subtype for the corporate action event
 | `ActivitySubtypeRedemptionOfWarrants`               | REDEMPTION_OF_WARRANTS                              |
 | `ActivitySubtypeInterimPayment`                     | INTERIM_PAYMENT                                     |
 | `ActivitySubtypeFinalPayment`                       | FINAL_PAYMENT                                       |
+| `ActivitySubtypeFullPrerefunding`                   | FULL_PREREFUNDING                                   |
+| `ActivitySubtypePartialPrerefunding`                | PARTIAL_PREREFUNDING                                |
+| `ActivitySubtypePartialDefeasance`                  | PARTIAL_DEFEASANCE                                  |
+| `ActivitySubtypeSelfTender`                         | SELF_TENDER                                         |

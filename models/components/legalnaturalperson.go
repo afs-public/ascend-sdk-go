@@ -202,6 +202,8 @@ func (e LegalNaturalPersonEmploymentStatus) ToPointer() *LegalNaturalPersonEmplo
 
 // Employment - Object containing information pertaining to a investor's current employer including the name, address, and duration of employment.
 type Employment struct {
+	// The Standard Industrial Classification (SIC) division of the industry the person works or worked in; May accompany any `employment_status`; Distinct from `LegalEntity.business_industrial_classification`, which classifies a legal entity on the same account
+	BusinessIndustrialClassification *AccountsEmploymentBusinessIndustrialClassification `json:"business_industrial_classification,omitempty"`
 	// The business name of an investor's employer.
 	Employer *string `json:"employer,omitempty"`
 	// The data structure containing attributes describing the location of an investor's employer. If input, the required fields within the `employer_address` object include:
@@ -227,6 +229,13 @@ type Employment struct {
 	//   - `EMPLOYED`
 	//   - `SELF_EMPLOYED`
 	StartYear *int `json:"start_year,omitempty"`
+}
+
+func (o *Employment) GetBusinessIndustrialClassification() *AccountsEmploymentBusinessIndustrialClassification {
+	if o == nil {
+		return nil
+	}
+	return o.BusinessIndustrialClassification
 }
 
 func (o *Employment) GetEmployer() *string {
@@ -1300,10 +1309,10 @@ type LegalNaturalPerson struct {
 	PoliticallyExposedImmediateFamilyNames []string `json:"politically_exposed_immediate_family_names,omitempty"`
 	// A Party's self-disclosed list of named politically exposed organizations they are personally associated with.
 	PoliticallyExposedOrganization *string `json:"politically_exposed_organization,omitempty"`
+	// Describes the origins of the person's accumulated assets for KYC purposes; Each entry names one source category with an optional elaboration; For foreign persons, `natural_person_fdd` also captures this as free text
+	SourcesOfWealth []FinancialSource `json:"sources_of_wealth,omitempty"`
 	// Unique identifier for the tax form associated with this legal natural person. This identifier is assigned after successful consent to tax certification
 	TaxFormID *string `json:"tax_form_id,omitempty"`
-	// The full U.S. tax ID for a related person; Must be provided with `ITIN` or `SSN` tax ID type
-	TaxID *string `json:"tax_id,omitempty"`
 	// The last four characters of the related person's tax identifier; Masked/truncated to "last four" in most usage contexts to preserve data privacy.
 	TaxIDLastFour *string `json:"tax_id_last_four,omitempty"`
 	// The nature of the U.S. Tax ID indicated in the related tax_id field; Examples include ITIN, SSN, EIN.
@@ -1536,18 +1545,18 @@ func (o *LegalNaturalPerson) GetPoliticallyExposedOrganization() *string {
 	return o.PoliticallyExposedOrganization
 }
 
+func (o *LegalNaturalPerson) GetSourcesOfWealth() []FinancialSource {
+	if o == nil {
+		return nil
+	}
+	return o.SourcesOfWealth
+}
+
 func (o *LegalNaturalPerson) GetTaxFormID() *string {
 	if o == nil {
 		return nil
 	}
 	return o.TaxFormID
-}
-
-func (o *LegalNaturalPerson) GetTaxID() *string {
-	if o == nil {
-		return nil
-	}
-	return o.TaxID
 }
 
 func (o *LegalNaturalPerson) GetTaxIDLastFour() *string {

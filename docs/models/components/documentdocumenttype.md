@@ -120,3 +120,4 @@ Describes the contents of a document and how it is used
 | `DocumentDocumentTypeOptionsAgreement`                        | OPTIONS_AGREEMENT                                             |
 | `DocumentDocumentTypeStateWaiverForm`                         | STATE_WAIVER_FORM                                             |
 | `DocumentDocumentTypeAltsSubscriptionAgreement`               | ALTS_SUBSCRIPTION_AGREEMENT                                   |
+| `DocumentDocumentTypeChangeOfBeneficiaryDesignationForm`      | CHANGE_OF_BENEFICIARY_DESIGNATION_FORM                        |

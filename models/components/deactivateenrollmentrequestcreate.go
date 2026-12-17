@@ -41,6 +41,7 @@ const (
 	DeactivateEnrollmentRequestCreateEnrollmentTypeRegistrationFutures                   DeactivateEnrollmentRequestCreateEnrollmentType = "REGISTRATION_FUTURES"
 	DeactivateEnrollmentRequestCreateEnrollmentTypeEventContractsKalshi                  DeactivateEnrollmentRequestCreateEnrollmentType = "EVENT_CONTRACTS_KALSHI"
 	DeactivateEnrollmentRequestCreateEnrollmentTypeRegistrationCustodialIraRoth          DeactivateEnrollmentRequestCreateEnrollmentType = "REGISTRATION_CUSTODIAL_IRA_ROTH"
+	DeactivateEnrollmentRequestCreateEnrollmentTypeRegistrationHoldingsGroup             DeactivateEnrollmentRequestCreateEnrollmentType = "REGISTRATION_HOLDINGS_GROUP"
 )
 
 func (e DeactivateEnrollmentRequestCreateEnrollmentType) ToPointer() *DeactivateEnrollmentRequestCreateEnrollmentType {

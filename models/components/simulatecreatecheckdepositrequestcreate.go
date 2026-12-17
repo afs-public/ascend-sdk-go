@@ -2,6 +2,25 @@
 
 package components
 
+// CheckType - The type of the simulated check
+type CheckType string
+
+const (
+	CheckTypeCheckTypeUnspecified CheckType = "CHECK_TYPE_UNSPECIFIED"
+	CheckTypeBusiness             CheckType = "BUSINESS"
+	CheckTypeCertified            CheckType = "CERTIFIED"
+	CheckTypeCorporate            CheckType = "CORPORATE"
+	CheckTypeForeign              CheckType = "FOREIGN"
+	CheckTypeOfficial             CheckType = "OFFICIAL"
+	CheckTypeOther                CheckType = "OTHER"
+	CheckTypePersonal             CheckType = "PERSONAL"
+	CheckTypeTreasury             CheckType = "TREASURY"
+)
+
+func (e CheckType) ToPointer() *CheckType {
+	return &e
+}
+
 // SimulateCreateCheckDepositRequestCreate - Request to simulate a check deposit FOR TESTING ONLY!
 type SimulateCreateCheckDepositRequestCreate struct {
 	// A representation of a decimal value, such as 2.5. Clients may convert values into language-native decimal formats, such as Java's [BigDecimal][] or Python's [decimal.Decimal][].
@@ -10,6 +29,8 @@ type SimulateCreateCheckDepositRequestCreate struct {
 	//  https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/math/BigDecimal.html
 	//  [decimal.Decimal]: https://docs.python.org/3/library/decimal.html
 	Amount DecimalCreate `json:"amount"`
+	// The type of the simulated check
+	CheckType *CheckType `json:"check_type,omitempty"`
 	// The parent account of the check deposit
 	Parent string `json:"parent"`
 }
@@ -19,6 +40,13 @@ func (o *SimulateCreateCheckDepositRequestCreate) GetAmount() DecimalCreate {
 		return DecimalCreate{}
 	}
 	return o.Amount
+}
+
+func (o *SimulateCreateCheckDepositRequestCreate) GetCheckType() *CheckType {
+	if o == nil {
+		return nil
+	}
+	return o.CheckType
 }
 
 func (o *SimulateCreateCheckDepositRequestCreate) GetParent() string {

@@ -166,7 +166,7 @@ type LegalEntityUpdate struct {
 	RevocableTrust *bool `json:"revocable_trust,omitempty"`
 	// Boolean indicator whether the LE is subject to backup withholding. By default, this is set to `false`.
 	SubjectToBackupWithholding *bool `json:"subject_to_backup_withholding,omitempty"`
-	// The full U.S. tax ID for a related entity; Must be provided with `EIN` tax ID type
+	// The full U.S. tax ID for a related entity; Must be provided with `EIN` tax ID type; Input only - this field is omitted from all responses; reads return `tax_id_last_four` instead.
 	TaxID *string `json:"tax_id,omitempty"`
 	// The nature of the U.S. Tax ID indicated in the related tax_id field; Examples include ITIN, SSN, EIN.
 	TaxIDType *LegalEntityUpdateTaxIDType `json:"tax_id_type,omitempty"`

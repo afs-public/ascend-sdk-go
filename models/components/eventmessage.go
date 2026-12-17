@@ -21,6 +21,8 @@ type EventMessage struct {
 	Data map[string]any `json:"data,omitempty"`
 	// Specifies the action that triggered the event as well as what resource changed
 	EventType *string `json:"event_type,omitempty"`
+	// The firm ID related to the event
+	FirmID *string `json:"firm_id,omitempty"`
 	// A unique identifier for the event
 	MessageID *string `json:"message_id,omitempty"`
 	// The resource name of the event; Format: messages/{message}
@@ -82,6 +84,13 @@ func (o *EventMessage) GetEventType() *string {
 		return nil
 	}
 	return o.EventType
+}
+
+func (o *EventMessage) GetFirmID() *string {
+	if o == nil {
+		return nil
+	}
+	return o.FirmID
 }
 
 func (o *EventMessage) GetMessageID() *string {

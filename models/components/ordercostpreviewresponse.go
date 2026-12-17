@@ -36,7 +36,7 @@ func (e OrderCostPreviewResponseBrokerCapacity) ToPointer() *OrderCostPreviewRes
 	return &e
 }
 
-// EstimatedAccruedInterest - The estimated total of accrued interest that would be exchanged in an order of the given quantity
+// EstimatedAccruedInterest - The estimated accrued-interest dollar amount exchanged for the given quantity. This amount already reflects the applicable principal-factor adjustment; do not apply the factor again.
 type EstimatedAccruedInterest struct {
 	// The decimal value, as a string; Refer to [Google’s Decimal type protocol buffer](https://github.com/googleapis/googleapis/blob/40203ca1880849480bbff7b8715491060bbccdf1/google/type/decimal.proto#L33) for details
 	Value *string `json:"value,omitempty"`
@@ -49,7 +49,7 @@ func (o *EstimatedAccruedInterest) GetValue() *string {
 	return o.Value
 }
 
-// EstimatedGrossAmount - The principal amount involved, which is the notional value of the underlying assets that would be exchanged for the given quantity
+// EstimatedGrossAmount - The estimated principal amount exchanged for the given quantity and limit price, excluding accrued interest. This dollar amount already reflects the applicable principal factor; do not apply the factor again.
 type EstimatedGrossAmount struct {
 	// The decimal value, as a string; Refer to [Google’s Decimal type protocol buffer](https://github.com/googleapis/googleapis/blob/40203ca1880849480bbff7b8715491060bbccdf1/google/type/decimal.proto#L33) for details
 	Value *string `json:"value,omitempty"`
@@ -62,7 +62,7 @@ func (o *EstimatedGrossAmount) GetValue() *string {
 	return o.Value
 }
 
-// EstimatedGrossCreditAmount - Customer disclosure of the estimated gross credit (fee / markup) amount retained by broker based given the price adjustment schedule configured for orders executed in a principal capacity for a given quantity, and limit price. This amount is priced into the estimated_gross_credit_amount and is not separately charged explicitly.
+// EstimatedGrossCreditAmount - Customer disclosure of the estimated gross credit (fee / markup) retained by the broker under the price adjustment schedule for a principal-capacity order of the given quantity and limit price. This dollar amount already reflects the applicable principal factor. Do not apply the factor again or add this disclosure amount to estimated_net_amount as an additional charge.
 type EstimatedGrossCreditAmount struct {
 	// The decimal value, as a string; Refer to [Google’s Decimal type protocol buffer](https://github.com/googleapis/googleapis/blob/40203ca1880849480bbff7b8715491060bbccdf1/google/type/decimal.proto#L33) for details
 	Value *string `json:"value,omitempty"`
@@ -75,7 +75,7 @@ func (o *EstimatedGrossCreditAmount) GetValue() *string {
 	return o.Value
 }
 
-// EstimatedNetAmount - The estimated net notional amount involved in an order of the given quantity, capacity, and limit price. This will be the sum of the estimated gross amount and accrued interest, rounded to two decimal places. (For orders in the principal capacity, this total will include mark-up/mark-down price adjustments.)
+// EstimatedNetAmount - The estimated net transaction amount for the given quantity, capacity, and limit price, including accrued interest and, for principal-capacity orders, mark-up/mark-down price adjustments. This total is rounded to two decimal places and already reflects the applicable principal-factor adjustment; do not apply the factor again.
 type EstimatedNetAmount struct {
 	// The decimal value, as a string; Refer to [Google’s Decimal type protocol buffer](https://github.com/googleapis/googleapis/blob/40203ca1880849480bbff7b8715491060bbccdf1/google/type/decimal.proto#L33) for details
 	Value *string `json:"value,omitempty"`
@@ -149,7 +149,7 @@ func (o *OrderCostPreviewResponseLimitPrice) GetType() *OrderCostPreviewResponse
 	return o.Type
 }
 
-// OrderCostPreviewResponseQuantity - The quantity of the designated asset that would be ordered. For Fixed Income: Expressed in the par (face-value) amount and may not exceed two decimal places for USD-based currencies.
+// OrderCostPreviewResponseQuantity - The quantity of the designated asset that would be ordered. For Fixed Income: Expressed in the original par (face-value) amount, before principal-factor adjustment, and may not exceed two decimal places for USD-based currencies.
 type OrderCostPreviewResponseQuantity struct {
 	// The decimal value, as a string; Refer to [Google’s Decimal type protocol buffer](https://github.com/googleapis/googleapis/blob/40203ca1880849480bbff7b8715491060bbccdf1/google/type/decimal.proto#L33) for details
 	Value *string `json:"value,omitempty"`
@@ -162,7 +162,7 @@ func (o *OrderCostPreviewResponseQuantity) GetValue() *string {
 	return o.Value
 }
 
-// OrderCostPreviewResponse - Preview of estimated costs for a chosen quantity, asset, capacity, and limit price
+// OrderCostPreviewResponse - Preview of estimated costs for a chosen quantity, asset, capacity, and limit price. The dollar estimates already reflect the applicable principal-factor adjustment. For TIPS, the adjustment uses the index ratio for the trade's settlement date; for pay-down bonds, it uses the current principal factor. Use the returned amounts without applying another principal-factor multiplier. Quantity remains original face value and limit price remains percent of par.
 type OrderCostPreviewResponse struct {
 	// The account id used in calculating order costs
 	AccountID *string `json:"account_id,omitempty"`
@@ -172,13 +172,13 @@ type OrderCostPreviewResponse struct {
 	AssetType *OrderCostPreviewResponseAssetType `json:"asset_type,omitempty"`
 	// Capacity used in determining the order cost. If not specified, defaults to the capacity configured for the correspondent by Apex.
 	BrokerCapacity *OrderCostPreviewResponseBrokerCapacity `json:"broker_capacity,omitempty"`
-	// The estimated total of accrued interest that would be exchanged in an order of the given quantity
+	// The estimated accrued-interest dollar amount exchanged for the given quantity. This amount already reflects the applicable principal-factor adjustment; do not apply the factor again.
 	EstimatedAccruedInterest *EstimatedAccruedInterest `json:"estimated_accrued_interest,omitempty"`
-	// The principal amount involved, which is the notional value of the underlying assets that would be exchanged for the given quantity
+	// The estimated principal amount exchanged for the given quantity and limit price, excluding accrued interest. This dollar amount already reflects the applicable principal factor; do not apply the factor again.
 	EstimatedGrossAmount *EstimatedGrossAmount `json:"estimated_gross_amount,omitempty"`
-	// Customer disclosure of the estimated gross credit (fee / markup) amount retained by broker based given the price adjustment schedule configured for orders executed in a principal capacity for a given quantity, and limit price. This amount is priced into the estimated_gross_credit_amount and is not separately charged explicitly.
+	// Customer disclosure of the estimated gross credit (fee / markup) retained by the broker under the price adjustment schedule for a principal-capacity order of the given quantity and limit price. This dollar amount already reflects the applicable principal factor. Do not apply the factor again or add this disclosure amount to estimated_net_amount as an additional charge.
 	EstimatedGrossCreditAmount *EstimatedGrossCreditAmount `json:"estimated_gross_credit_amount,omitempty"`
-	// The estimated net notional amount involved in an order of the given quantity, capacity, and limit price. This will be the sum of the estimated gross amount and accrued interest, rounded to two decimal places. (For orders in the principal capacity, this total will include mark-up/mark-down price adjustments.)
+	// The estimated net transaction amount for the given quantity, capacity, and limit price, including accrued interest and, for principal-capacity orders, mark-up/mark-down price adjustments. This total is rounded to two decimal places and already reflects the applicable principal-factor adjustment; do not apply the factor again.
 	EstimatedNetAmount *EstimatedNetAmount `json:"estimated_net_amount,omitempty"`
 	// Identifier of the asset (of the type specified in `identifier_type`).
 	Identifier *string `json:"identifier,omitempty"`
@@ -186,7 +186,7 @@ type OrderCostPreviewResponse struct {
 	IdentifierType *OrderCostPreviewResponseIdentifierType `json:"identifier_type,omitempty"`
 	// The limit price to use in calculating costs. Only PERCENTAGE_OF_PAR will be accepted and returned.
 	LimitPrice *OrderCostPreviewResponseLimitPrice `json:"limit_price,omitempty"`
-	// The quantity of the designated asset that would be ordered. For Fixed Income: Expressed in the par (face-value) amount and may not exceed two decimal places for USD-based currencies.
+	// The quantity of the designated asset that would be ordered. For Fixed Income: Expressed in the original par (face-value) amount, before principal-factor adjustment, and may not exceed two decimal places for USD-based currencies.
 	Quantity *OrderCostPreviewResponseQuantity `json:"quantity,omitempty"`
 	// The time the response was generated by the system
 	ResponseGenerationTime *time.Time `json:"response_generation_time,omitempty"`

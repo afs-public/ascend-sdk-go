@@ -174,6 +174,8 @@ const (
 	RejectTransferResponseRejectCodeRejectCodeFailReversal                               RejectTransferResponseRejectCode = "REJECT_CODE_FAIL_REVERSAL"
 	RejectTransferResponseRejectCodeRejectCodeReclaim                                    RejectTransferResponseRejectCode = "REJECT_CODE_RECLAIM"
 	RejectTransferResponseRejectCodeRejectCodeMutualFundCleanup                          RejectTransferResponseRejectCode = "REJECT_CODE_MUTUAL_FUND_CLEANUP"
+	RejectTransferResponseRejectCodeRejectCodePositionTransferFundDeliverer              RejectTransferResponseRejectCode = "REJECT_CODE_POSITION_TRANSFER_FUND_DELIVERER"
+	RejectTransferResponseRejectCodeRejectCodePositionTransferFundReceiver               RejectTransferResponseRejectCode = "REJECT_CODE_POSITION_TRANSFER_FUND_RECEIVER"
 )
 
 func (e RejectTransferResponseRejectCode) ToPointer() *RejectTransferResponseRejectCode {

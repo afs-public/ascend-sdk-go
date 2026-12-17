@@ -17,6 +17,8 @@ type ReaderListEventMessagesRequest struct {
 	//  `correspondent_id`
 	//  `account_group_id`
 	//  `account_id`
+	//  `firm_id`
+	//  *If `publish_time` is not specified, a default will be set for the current day at midnight US Central Time.
 	Filter *string `queryParam:"style=form,explode=true,name=filter"`
 	// The number of entries to return in a single page; Default = 100; Maximum = 1000
 	PageSize *int `queryParam:"style=form,explode=true,name=page_size"`

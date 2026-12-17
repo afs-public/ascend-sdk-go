@@ -33,3 +33,4 @@ The purpose of the operating account.
 | `EnrollmentOperatingPurposeSettlement`                    | SETTLEMENT                                                |
 | `EnrollmentOperatingPurposeTransferLocation`              | TRANSFER_LOCATION                                         |
 | `EnrollmentOperatingPurposeControlDepository`             | CONTROL_DEPOSITORY                                        |
+| `EnrollmentOperatingPurposeAveragePrice`                  | AVERAGE_PRICE                                             |

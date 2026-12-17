@@ -49,6 +49,140 @@ func (e BeneficiaryEntityType) ToPointer() *BeneficiaryEntityType {
 	return &e
 }
 
+// BeneficiaryExpirationDate - Identification expiration date
+type BeneficiaryExpirationDate struct {
+	// Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant.
+	Day *int `json:"day,omitempty"`
+	// Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day.
+	Month *int `json:"month,omitempty"`
+	// Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year.
+	Year *int `json:"year,omitempty"`
+}
+
+func (o *BeneficiaryExpirationDate) GetDay() *int {
+	if o == nil {
+		return nil
+	}
+	return o.Day
+}
+
+func (o *BeneficiaryExpirationDate) GetMonth() *int {
+	if o == nil {
+		return nil
+	}
+	return o.Month
+}
+
+func (o *BeneficiaryExpirationDate) GetYear() *int {
+	if o == nil {
+		return nil
+	}
+	return o.Year
+}
+
+// BeneficiaryIssueDate - Identification issue date
+type BeneficiaryIssueDate struct {
+	// Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant.
+	Day *int `json:"day,omitempty"`
+	// Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day.
+	Month *int `json:"month,omitempty"`
+	// Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year.
+	Year *int `json:"year,omitempty"`
+}
+
+func (o *BeneficiaryIssueDate) GetDay() *int {
+	if o == nil {
+		return nil
+	}
+	return o.Day
+}
+
+func (o *BeneficiaryIssueDate) GetMonth() *int {
+	if o == nil {
+		return nil
+	}
+	return o.Month
+}
+
+func (o *BeneficiaryIssueDate) GetYear() *int {
+	if o == nil {
+		return nil
+	}
+	return o.Year
+}
+
+// BeneficiaryType - Identification type
+type BeneficiaryType string
+
+const (
+	BeneficiaryTypeIdentificationTypeUnspecified BeneficiaryType = "IDENTIFICATION_TYPE_UNSPECIFIED"
+	BeneficiaryTypePassport                      BeneficiaryType = "PASSPORT"
+	BeneficiaryTypeNationalID                    BeneficiaryType = "NATIONAL_ID"
+	BeneficiaryTypeDriversLicense                BeneficiaryType = "DRIVERS_LICENSE"
+)
+
+func (e BeneficiaryType) ToPointer() *BeneficiaryType {
+	return &e
+}
+
+// BeneficiaryForeignIdentification - Foreign identification for a beneficiary; required if birth_date and tax_id are not provided.
+type BeneficiaryForeignIdentification struct {
+	// Identification expiration date
+	ExpirationDate *BeneficiaryExpirationDate `json:"expiration_date,omitempty"`
+	// Denotes if the identification is a tax id or other
+	Ftin *bool `json:"ftin,omitempty"`
+	// Identification number
+	IdentificationNumber *string `json:"identification_number,omitempty"`
+	// Identification issue date
+	IssueDate *BeneficiaryIssueDate `json:"issue_date,omitempty"`
+	// Region of issuance must be provided as a two-character CLDR country code
+	IssuingRegionCode *string `json:"issuing_region_code,omitempty"`
+	// Identification type
+	Type *BeneficiaryType `json:"type,omitempty"`
+}
+
+func (o *BeneficiaryForeignIdentification) GetExpirationDate() *BeneficiaryExpirationDate {
+	if o == nil {
+		return nil
+	}
+	return o.ExpirationDate
+}
+
+func (o *BeneficiaryForeignIdentification) GetFtin() *bool {
+	if o == nil {
+		return nil
+	}
+	return o.Ftin
+}
+
+func (o *BeneficiaryForeignIdentification) GetIdentificationNumber() *string {
+	if o == nil {
+		return nil
+	}
+	return o.IdentificationNumber
+}
+
+func (o *BeneficiaryForeignIdentification) GetIssueDate() *BeneficiaryIssueDate {
+	if o == nil {
+		return nil
+	}
+	return o.IssueDate
+}
+
+func (o *BeneficiaryForeignIdentification) GetIssuingRegionCode() *string {
+	if o == nil {
+		return nil
+	}
+	return o.IssuingRegionCode
+}
+
+func (o *BeneficiaryForeignIdentification) GetType() *BeneficiaryType {
+	if o == nil {
+		return nil
+	}
+	return o.Type
+}
+
 // MailingAddress - The object containing data for the purpose of delivery physical mailings to a party; Typically used for statements, account updates, tax documents, and other postal mailings; May also be used as an alternative identity verification address to personalAddress. Required fields within the `mailing_address` object include:
 //   - `administrative_area`
 //   - `region_code` - 2 character CLDR Code
@@ -279,6 +413,8 @@ type Beneficiary struct {
 	EntityType *BeneficiaryEntityType `json:"entity_type,omitempty"`
 	// Family name of a natural person; Required if the beneficiary is a natural person.
 	FamilyName *string `json:"family_name,omitempty"`
+	// Foreign identification for a beneficiary; required if birth_date and tax_id are not provided.
+	ForeignIdentification *BeneficiaryForeignIdentification `json:"foreign_identification,omitempty"`
 	// The given name of a natural person; Conventionally known as 'first name' in most English-speaking countries.Required if the beneficiary is a natural person.
 	GivenName *string `json:"given_name,omitempty"`
 	// The object containing data for the purpose of delivery physical mailings to a party; Typically used for statements, account updates, tax documents, and other postal mailings; May also be used as an alternative identity verification address to personalAddress. Required fields within the `mailing_address` object include:
@@ -340,6 +476,13 @@ func (o *Beneficiary) GetFamilyName() *string {
 		return nil
 	}
 	return o.FamilyName
+}
+
+func (o *Beneficiary) GetForeignIdentification() *BeneficiaryForeignIdentification {
+	if o == nil {
+		return nil
+	}
+	return o.ForeignIdentification
 }
 
 func (o *Beneficiary) GetGivenName() *string {

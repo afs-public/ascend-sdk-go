@@ -2,7 +2,7 @@
 
 package ascendsdkgo
 
-// Generated from OpenAPI doc version v1:20261012:uat:fb5b9d92ca9a and generator version 2.691.6
+// Generated from OpenAPI doc version v1:20261212:uat:3cc8dcf487ed and generator version 2.691.6
 
 import (
 	"context"
@@ -68,15 +68,17 @@ type SDK struct {
 	AccountCreation                 *AccountCreation
 	AccountManagement               *AccountManagement
 	EnrollmentsAndAgreements        *EnrollmentsAndAgreements
+	HoldingsGroupManagement         *HoldingsGroupManagement
 	Investigations                  *Investigations
 	BankRelationships               *BankRelationships
 	ACHTransfers                    *ACHTransfers
 	InstantCashTransferICT          *InstantCashTransferICT
+	HoldingsGroupTransfers          *HoldingsGroupTransfers
+	TestSimulation                  *TestSimulation
 	Retirements                     *Retirements
 	Journals                        *Journals
 	ScheduleTransfers               *ScheduleTransfers
 	Checks                          *Checks
-	TestSimulation                  *TestSimulation
 	Wires                           *Wires
 	PositionJournals                *PositionJournals
 	CashBalances                    *CashBalances
@@ -91,10 +93,13 @@ type SDK struct {
 	AlternativeOrders               *AlternativeOrders
 	AlternativeInvestments          *AlternativeInvestments
 	AlternativeInvestmentDocuments  *AlternativeInvestmentDocuments
+	IndicationOfInterests           *IndicationOfInterests
 	PreIPOCompanies                 *PreIPOCompanies
 	PreIPONewsEvents                *PreIPONewsEvents
 	PreIPOResearchDocuments         *PreIPOResearchDocuments
 	PreIPOFundingRounds             *PreIPOFundingRounds
+	PreIPOPrices                    *PreIPOPrices
+	AlternativeProspectiveOfferings *AlternativeProspectiveOfferings
 	TradeBooking                    *TradeBooking
 	TradeAllocation                 *TradeAllocation
 	Assets                          *Assets
@@ -180,9 +185,9 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *SDK {
 	sdk := &SDK{
-		SDKVersion: "1.4.0",
+		SDKVersion: "1.5.0",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:  "speakeasy-sdk/go 1.4.0 2.691.6 v1:20261012:uat:fb5b9d92ca9a github.com/afs-public/ascend-sdk-go",
+			UserAgent:  "speakeasy-sdk/go 1.5.0 2.691.6 v1:20261212:uat:3cc8dcf487ed github.com/afs-public/ascend-sdk-go",
 			ServerList: ServerList,
 		},
 		hooks: hooks.New(),
@@ -210,15 +215,17 @@ func New(opts ...SDKOption) *SDK {
 	sdk.AccountCreation = newAccountCreation(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.AccountManagement = newAccountManagement(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.EnrollmentsAndAgreements = newEnrollmentsAndAgreements(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.HoldingsGroupManagement = newHoldingsGroupManagement(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Investigations = newInvestigations(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.BankRelationships = newBankRelationships(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.ACHTransfers = newACHTransfers(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.InstantCashTransferICT = newInstantCashTransferICT(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.HoldingsGroupTransfers = newHoldingsGroupTransfers(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.TestSimulation = newTestSimulation(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Retirements = newRetirements(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Journals = newJournals(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.ScheduleTransfers = newScheduleTransfers(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Checks = newChecks(sdk, sdk.sdkConfiguration, sdk.hooks)
-	sdk.TestSimulation = newTestSimulation(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Wires = newWires(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.PositionJournals = newPositionJournals(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.CashBalances = newCashBalances(sdk, sdk.sdkConfiguration, sdk.hooks)
@@ -233,10 +240,13 @@ func New(opts ...SDKOption) *SDK {
 	sdk.AlternativeOrders = newAlternativeOrders(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.AlternativeInvestments = newAlternativeInvestments(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.AlternativeInvestmentDocuments = newAlternativeInvestmentDocuments(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.IndicationOfInterests = newIndicationOfInterests(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.PreIPOCompanies = newPreIPOCompanies(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.PreIPONewsEvents = newPreIPONewsEvents(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.PreIPOResearchDocuments = newPreIPOResearchDocuments(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.PreIPOFundingRounds = newPreIPOFundingRounds(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.PreIPOPrices = newPreIPOPrices(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.AlternativeProspectiveOfferings = newAlternativeProspectiveOfferings(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.TradeBooking = newTradeBooking(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.TradeAllocation = newTradeAllocation(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Assets = newAssets(sdk, sdk.sdkConfiguration, sdk.hooks)

@@ -5,6 +5,10 @@
 
 ### Available Operations
 
+* [ForceApproveHoldingsGroupDeposit](#forceapproveholdingsgroupdeposit) - Force Approve Holdings Group Deposit
+* [ForceRejectHoldingsGroupDeposit](#forcerejectholdingsgroupdeposit) - Force Reject Holdings Group Deposit
+* [ForceApproveHoldingsGroupWithdrawal](#forceapproveholdingsgroupwithdrawal) - Force Approve Holdings Group Withdrawal
+* [ForceRejectHoldingsGroupWithdrawal](#forcerejectholdingsgroupwithdrawal) - Force Reject Holdings Group Withdrawal
 * [SimulateCreateCheckDeposit](#simulatecreatecheckdeposit) - Simulate Check Deposit Creation
 * [ForceApproveCheckDeposit](#forceapprovecheckdeposit) - Check Deposit Approval
 * [ForceApproveAchDeposit](#forceapproveachdeposit) - ACH Deposit Approval
@@ -29,6 +33,266 @@
 * [ForceRejectCashJournal](#forcerejectcashjournal) - Force Reject Cash Journal
 * [ForceApprovePositionJournal](#forceapprovepositionjournal) - Force Approve Position Journal
 * [ForceRejectPositionJournal](#forcerejectpositionjournal) - Force Reject Position Journal
+
+## ForceApproveHoldingsGroupDeposit
+
+Forces an approval on an existing Holdings Group deposit pending review - FOR TESTING
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="HoldingsGroupDeposits_ForceApproveHoldingsGroupDeposit" method="post" path="/transfers/v1/holdingsGroups/{holdingsGroup_id}/deposits/{deposit_id}:forceApprove" -->
+```go
+package main
+
+import(
+	"context"
+	ascendsdkgo "github.com/afs-public/ascend-sdk-go"
+	"github.com/afs-public/ascend-sdk-go/models/components"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := ascendsdkgo.New(
+        ascendsdkgo.WithSecurity(components.Security{
+            APIKey: ascendsdkgo.String("ABCDEFGHIJ0123456789abcdefghij0123456789"),
+            ServiceAccountCreds: &components.ServiceAccountCreds{
+                PrivateKey: "-----BEGIN PRIVATE KEY--{OMITTED FOR BREVITY}",
+                Name: "FinFirm",
+                Organization: "correspondents/00000000-0000-0000-0000-000000000000",
+                Type: "serviceAccount",
+            },
+        }),
+    )
+
+    res, err := s.TestSimulation.ForceApproveHoldingsGroupDeposit(ctx, "01H8FB90ZRRFWXB4XC2JPJ1D4Y", "20260430000001", components.ForceApproveHoldingsGroupDepositRequestCreate{
+        Name: "holdingsGroups/01H8FB90ZRRFWXB4XC2JPJ1D4Y/deposits/20260430000001",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.HoldingsGroupDeposit != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                            | Type                                                                                                                                 | Required                                                                                                                             | Description                                                                                                                          | Example                                                                                                                              |
+| ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `ctx`                                                                                                                                | [context.Context](https://pkg.go.dev/context#Context)                                                                                | :heavy_check_mark:                                                                                                                   | The context to use for the request.                                                                                                  |                                                                                                                                      |
+| `holdingsGroupID`                                                                                                                    | *string*                                                                                                                             | :heavy_check_mark:                                                                                                                   | The holdingsGroup id.                                                                                                                | 01H8FB90ZRRFWXB4XC2JPJ1D4Y                                                                                                           |
+| `depositID`                                                                                                                          | *string*                                                                                                                             | :heavy_check_mark:                                                                                                                   | The deposit id.                                                                                                                      | 20260430000001                                                                                                                       |
+| `forceApproveHoldingsGroupDepositRequestCreate`                                                                                      | [components.ForceApproveHoldingsGroupDepositRequestCreate](../../models/components/forceapproveholdingsgroupdepositrequestcreate.md) | :heavy_check_mark:                                                                                                                   | N/A                                                                                                                                  |                                                                                                                                      |
+| `opts`                                                                                                                               | [][operations.Option](../../models/operations/option.md)                                                                             | :heavy_minus_sign:                                                                                                                   | The options for this request.                                                                                                        |                                                                                                                                      |
+
+### Response
+
+**[*operations.HoldingsGroupDepositsForceApproveHoldingsGroupDepositResponse](../../models/operations/holdingsgroupdepositsforceapproveholdingsgroupdepositresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.Status   | 400, 403, 404      | application/json   |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
+## ForceRejectHoldingsGroupDeposit
+
+Forces a rejection on an existing Holdings Group deposit pending review - FOR TESTING
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="HoldingsGroupDeposits_ForceRejectHoldingsGroupDeposit" method="post" path="/transfers/v1/holdingsGroups/{holdingsGroup_id}/deposits/{deposit_id}:forceReject" -->
+```go
+package main
+
+import(
+	"context"
+	ascendsdkgo "github.com/afs-public/ascend-sdk-go"
+	"github.com/afs-public/ascend-sdk-go/models/components"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := ascendsdkgo.New(
+        ascendsdkgo.WithSecurity(components.Security{
+            APIKey: ascendsdkgo.String("ABCDEFGHIJ0123456789abcdefghij0123456789"),
+            ServiceAccountCreds: &components.ServiceAccountCreds{
+                PrivateKey: "-----BEGIN PRIVATE KEY--{OMITTED FOR BREVITY}",
+                Name: "FinFirm",
+                Organization: "correspondents/00000000-0000-0000-0000-000000000000",
+                Type: "serviceAccount",
+            },
+        }),
+    )
+
+    res, err := s.TestSimulation.ForceRejectHoldingsGroupDeposit(ctx, "01H8FB90ZRRFWXB4XC2JPJ1D4Y", "20260430000001", components.ForceRejectHoldingsGroupDepositRequestCreate{
+        Name: "holdingsGroups/01H8FB90ZRRFWXB4XC2JPJ1D4Y/deposits/20260430000001",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.HoldingsGroupDeposit != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                          | Type                                                                                                                               | Required                                                                                                                           | Description                                                                                                                        | Example                                                                                                                            |
+| ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                                              | [context.Context](https://pkg.go.dev/context#Context)                                                                              | :heavy_check_mark:                                                                                                                 | The context to use for the request.                                                                                                |                                                                                                                                    |
+| `holdingsGroupID`                                                                                                                  | *string*                                                                                                                           | :heavy_check_mark:                                                                                                                 | The holdingsGroup id.                                                                                                              | 01H8FB90ZRRFWXB4XC2JPJ1D4Y                                                                                                         |
+| `depositID`                                                                                                                        | *string*                                                                                                                           | :heavy_check_mark:                                                                                                                 | The deposit id.                                                                                                                    | 20260430000001                                                                                                                     |
+| `forceRejectHoldingsGroupDepositRequestCreate`                                                                                     | [components.ForceRejectHoldingsGroupDepositRequestCreate](../../models/components/forcerejectholdingsgroupdepositrequestcreate.md) | :heavy_check_mark:                                                                                                                 | N/A                                                                                                                                |                                                                                                                                    |
+| `opts`                                                                                                                             | [][operations.Option](../../models/operations/option.md)                                                                           | :heavy_minus_sign:                                                                                                                 | The options for this request.                                                                                                      |                                                                                                                                    |
+
+### Response
+
+**[*operations.HoldingsGroupDepositsForceRejectHoldingsGroupDepositResponse](../../models/operations/holdingsgroupdepositsforcerejectholdingsgroupdepositresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.Status   | 400, 403, 404      | application/json   |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
+## ForceApproveHoldingsGroupWithdrawal
+
+Forces an approval on an existing Holdings Group withdrawal pending review - FOR TESTING
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="HoldingsGroupWithdrawals_ForceApproveHoldingsGroupWithdrawal" method="post" path="/transfers/v1/holdingsGroups/{holdingsGroup_id}/withdrawals/{withdrawal_id}:forceApprove" -->
+```go
+package main
+
+import(
+	"context"
+	ascendsdkgo "github.com/afs-public/ascend-sdk-go"
+	"github.com/afs-public/ascend-sdk-go/models/components"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := ascendsdkgo.New(
+        ascendsdkgo.WithSecurity(components.Security{
+            APIKey: ascendsdkgo.String("ABCDEFGHIJ0123456789abcdefghij0123456789"),
+            ServiceAccountCreds: &components.ServiceAccountCreds{
+                PrivateKey: "-----BEGIN PRIVATE KEY--{OMITTED FOR BREVITY}",
+                Name: "FinFirm",
+                Organization: "correspondents/00000000-0000-0000-0000-000000000000",
+                Type: "serviceAccount",
+            },
+        }),
+    )
+
+    res, err := s.TestSimulation.ForceApproveHoldingsGroupWithdrawal(ctx, "01H8FB90ZRRFWXB4XC2JPJ1D4Y", "20260430000001", components.ForceApproveHoldingsGroupWithdrawalRequestCreate{
+        Name: "holdingsGroups/01H8FB90ZRRFWXB4XC2JPJ1D4Y/withdrawals/20260430000001",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.HoldingsGroupWithdrawal != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                                  | Type                                                                                                                                       | Required                                                                                                                                   | Description                                                                                                                                | Example                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `ctx`                                                                                                                                      | [context.Context](https://pkg.go.dev/context#Context)                                                                                      | :heavy_check_mark:                                                                                                                         | The context to use for the request.                                                                                                        |                                                                                                                                            |
+| `holdingsGroupID`                                                                                                                          | *string*                                                                                                                                   | :heavy_check_mark:                                                                                                                         | The holdingsGroup id.                                                                                                                      | 01H8FB90ZRRFWXB4XC2JPJ1D4Y                                                                                                                 |
+| `withdrawalID`                                                                                                                             | *string*                                                                                                                                   | :heavy_check_mark:                                                                                                                         | The withdrawal id.                                                                                                                         | 20260430000001                                                                                                                             |
+| `forceApproveHoldingsGroupWithdrawalRequestCreate`                                                                                         | [components.ForceApproveHoldingsGroupWithdrawalRequestCreate](../../models/components/forceapproveholdingsgroupwithdrawalrequestcreate.md) | :heavy_check_mark:                                                                                                                         | N/A                                                                                                                                        |                                                                                                                                            |
+| `opts`                                                                                                                                     | [][operations.Option](../../models/operations/option.md)                                                                                   | :heavy_minus_sign:                                                                                                                         | The options for this request.                                                                                                              |                                                                                                                                            |
+
+### Response
+
+**[*operations.HoldingsGroupWithdrawalsForceApproveHoldingsGroupWithdrawalResponse](../../models/operations/holdingsgroupwithdrawalsforceapproveholdingsgroupwithdrawalresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.Status   | 400, 403, 404      | application/json   |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
+## ForceRejectHoldingsGroupWithdrawal
+
+Forces a rejection on an existing Holdings Group withdrawal pending review - FOR TESTING
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="HoldingsGroupWithdrawals_ForceRejectHoldingsGroupWithdrawal" method="post" path="/transfers/v1/holdingsGroups/{holdingsGroup_id}/withdrawals/{withdrawal_id}:forceReject" -->
+```go
+package main
+
+import(
+	"context"
+	ascendsdkgo "github.com/afs-public/ascend-sdk-go"
+	"github.com/afs-public/ascend-sdk-go/models/components"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := ascendsdkgo.New(
+        ascendsdkgo.WithSecurity(components.Security{
+            APIKey: ascendsdkgo.String("ABCDEFGHIJ0123456789abcdefghij0123456789"),
+            ServiceAccountCreds: &components.ServiceAccountCreds{
+                PrivateKey: "-----BEGIN PRIVATE KEY--{OMITTED FOR BREVITY}",
+                Name: "FinFirm",
+                Organization: "correspondents/00000000-0000-0000-0000-000000000000",
+                Type: "serviceAccount",
+            },
+        }),
+    )
+
+    res, err := s.TestSimulation.ForceRejectHoldingsGroupWithdrawal(ctx, "01H8FB90ZRRFWXB4XC2JPJ1D4Y", "20260430000001", components.ForceRejectHoldingsGroupWithdrawalRequestCreate{
+        Name: "holdingsGroups/01H8FB90ZRRFWXB4XC2JPJ1D4Y/withdrawals/20260430000001",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.HoldingsGroupWithdrawal != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                                | Type                                                                                                                                     | Required                                                                                                                                 | Description                                                                                                                              | Example                                                                                                                                  |
+| ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                                                    | [context.Context](https://pkg.go.dev/context#Context)                                                                                    | :heavy_check_mark:                                                                                                                       | The context to use for the request.                                                                                                      |                                                                                                                                          |
+| `holdingsGroupID`                                                                                                                        | *string*                                                                                                                                 | :heavy_check_mark:                                                                                                                       | The holdingsGroup id.                                                                                                                    | 01H8FB90ZRRFWXB4XC2JPJ1D4Y                                                                                                               |
+| `withdrawalID`                                                                                                                           | *string*                                                                                                                                 | :heavy_check_mark:                                                                                                                       | The withdrawal id.                                                                                                                       | 20260430000001                                                                                                                           |
+| `forceRejectHoldingsGroupWithdrawalRequestCreate`                                                                                        | [components.ForceRejectHoldingsGroupWithdrawalRequestCreate](../../models/components/forcerejectholdingsgroupwithdrawalrequestcreate.md) | :heavy_check_mark:                                                                                                                       | N/A                                                                                                                                      |                                                                                                                                          |
+| `opts`                                                                                                                                   | [][operations.Option](../../models/operations/option.md)                                                                                 | :heavy_minus_sign:                                                                                                                       | The options for this request.                                                                                                            |                                                                                                                                          |
+
+### Response
+
+**[*operations.HoldingsGroupWithdrawalsForceRejectHoldingsGroupWithdrawalResponse](../../models/operations/holdingsgroupwithdrawalsforcerejectholdingsgroupwithdrawalresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.Status   | 400, 403, 404      | application/json   |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
 
 ## SimulateCreateCheckDeposit
 

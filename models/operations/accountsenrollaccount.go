@@ -31,6 +31,7 @@ type AccountsEnrollAccountResponse struct {
 	// OK
 	EnrollAccountResponse *components.EnrollAccountResponse
 	// INVALID_ARGUMENT: The request is not valid, additional information may be present in the BadRequest details.
+	// FAILED_PRECONDITION: The enrollment is not valid for the account's current enrollment state or registration type.
 	Status *components.Status
 }
 

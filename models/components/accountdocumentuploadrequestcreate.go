@@ -119,6 +119,7 @@ const (
 	DocumentTypeOptionsAgreement                        DocumentType = "OPTIONS_AGREEMENT"
 	DocumentTypeStateWaiverForm                         DocumentType = "STATE_WAIVER_FORM"
 	DocumentTypeAltsSubscriptionAgreement               DocumentType = "ALTS_SUBSCRIPTION_AGREEMENT"
+	DocumentTypeChangeOfBeneficiaryDesignationForm      DocumentType = "CHANGE_OF_BENEFICIARY_DESIGNATION_FORM"
 )
 
 func (e DocumentType) ToPointer() *DocumentType {

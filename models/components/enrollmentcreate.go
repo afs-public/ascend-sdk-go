@@ -52,6 +52,7 @@ const (
 	EnrollmentCreateTypeRegistrationFutures                   EnrollmentCreateType = "REGISTRATION_FUTURES"
 	EnrollmentCreateTypeEventContractsKalshi                  EnrollmentCreateType = "EVENT_CONTRACTS_KALSHI"
 	EnrollmentCreateTypeRegistrationCustodialIraRoth          EnrollmentCreateType = "REGISTRATION_CUSTODIAL_IRA_ROTH"
+	EnrollmentCreateTypeRegistrationHoldingsGroup             EnrollmentCreateType = "REGISTRATION_HOLDINGS_GROUP"
 )
 
 func (e EnrollmentCreateType) ToPointer() *EnrollmentCreateType {
@@ -80,6 +81,8 @@ type EnrollmentCreate struct {
 	FpslEnrollmentMetadata *FPSLEnrollmentMetaDataCreate `json:"fpsl_enrollment_metadata,omitempty"`
 	// Enrollment metadata for the FUTURES enrollment type
 	FuturesEnrollmentMetadata *FuturesEnrollmentMetadataCreate `json:"futures_enrollment_metadata,omitempty"`
+	// Enrollment metadata for the REGISTRATION_HOLDINGS_GROUP enrollment type. Contains tax withholding information required for international holdings groups.
+	HoldingsGroupEnrollmentMetadata *HoldingsGroupEnrollmentMetadataCreate `json:"holdings_group_enrollment_metadata,omitempty"`
 	// Enrollment metadata for Individual accounts enrollment type
 	IndividualEnrollmentMetadata *IndividualEnrollmentMetadataCreate `json:"individual_enrollment_metadata,omitempty"`
 	// Enrollment metadata for beneficiary IRA accounts enrollment type
@@ -110,8 +113,8 @@ type EnrollmentCreate struct {
 	OrdersOptionsTradingEnrollmentMetadata *OrdersOptionsTradingEnrollmentMetadataCreate `json:"orders_options_trading_enrollment_metadata,omitempty"`
 	// Enrollment metadata for the PARTNERSHIP enrollment type
 	PartnershipEnrollmentMetadata *PartnershipEnrollmentMetadataCreate `json:"partnership_enrollment_metadata,omitempty"`
-	// The ULID is associated with the approver of a given enrollment. The approver you create will contain the CRD Number issued to the person by FINRA. As an RIA, you should use the ULID associated with Apex's approver.
-	PrincipalApproverID string `json:"principal_approver_id"`
+	// The ULID is associated with the approver of a given enrollment. The approver you create will contain the CRD Number issued to the person by FINRA. As an RIA, you should use the ULID associated with Apex's approver. Required unless broker-dealer account review is enabled for your correspondent. In that case this field must not be sent and fails with INVALID_ARGUMENT; the approver is recorded on the review decision (DecideReview) instead.
+	PrincipalApproverID *string `json:"principal_approver_id,omitempty"`
 	// Enrollment metadata for the SOLE_PROPRIETORSHIP enrollment type
 	SoleProprietorshipEnrollmentMetadata *SoleProprietorshipEnrollmentMetadataCreate `json:"sole_proprietorship_enrollment_metadata,omitempty"`
 	// Enrollment metadata for trust accounts.
@@ -190,6 +193,13 @@ func (o *EnrollmentCreate) GetFuturesEnrollmentMetadata() *FuturesEnrollmentMeta
 		return nil
 	}
 	return o.FuturesEnrollmentMetadata
+}
+
+func (o *EnrollmentCreate) GetHoldingsGroupEnrollmentMetadata() *HoldingsGroupEnrollmentMetadataCreate {
+	if o == nil {
+		return nil
+	}
+	return o.HoldingsGroupEnrollmentMetadata
 }
 
 func (o *EnrollmentCreate) GetIndividualEnrollmentMetadata() *IndividualEnrollmentMetadataCreate {
@@ -297,9 +307,9 @@ func (o *EnrollmentCreate) GetPartnershipEnrollmentMetadata() *PartnershipEnroll
 	return o.PartnershipEnrollmentMetadata
 }
 
-func (o *EnrollmentCreate) GetPrincipalApproverID() string {
+func (o *EnrollmentCreate) GetPrincipalApproverID() *string {
 	if o == nil {
-		return ""
+		return nil
 	}
 	return o.PrincipalApproverID
 }

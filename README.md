@@ -433,6 +433,7 @@ This can be a convenient way to configure timeouts, cookies, proxies, custom hea
 * [UpdateInterestedParty](docs/sdks/accountmanagement/README.md#updateinterestedparty) - Update Interested Party
 * [DeleteInterestedParty](docs/sdks/accountmanagement/README.md#deleteinterestedparty) - Delete Interested Party
 * [ListAvailableRestrictions](docs/sdks/accountmanagement/README.md#listavailablerestrictions) - List Available Restrictions
+* [ListRestrictions](docs/sdks/accountmanagement/README.md#listrestrictions) - List Restrictions
 * [CreateRestriction](docs/sdks/accountmanagement/README.md#createrestriction) - Create Restriction
 * [EndRestriction](docs/sdks/accountmanagement/README.md#endrestriction) - End Restriction
 * [CreateNote](docs/sdks/accountmanagement/README.md#createnote) - Create Note (Account)
@@ -480,6 +481,11 @@ This can be a convenient way to configure timeouts, cookies, proxies, custom hea
 * [GetAlternativeOrder](docs/sdks/alternativeorders/README.md#getalternativeorder) - Get Alternative Order
 * [RetrievePendingInvestorActions](docs/sdks/alternativeorders/README.md#retrievependinginvestoractions) - Get Pending Investor Actions
 * [SettleAlternativeOrder](docs/sdks/alternativeorders/README.md#settlealternativeorder) - Simulate Alternative Order Booking
+
+### [AlternativeProspectiveOfferings](docs/sdks/alternativeprospectiveofferings/README.md)
+
+* [ListAlternativeProspectiveOfferings](docs/sdks/alternativeprospectiveofferings/README.md#listalternativeprospectiveofferings) - List Prospective Offerings
+* [GetAlternativeProspectiveOffering](docs/sdks/alternativeprospectiveofferings/README.md#getalternativeprospectiveoffering) - Get Prospective Offering
 
 ### [Assets](docs/sdks/assets/README.md)
 
@@ -568,6 +574,39 @@ This can be a convenient way to configure timeouts, cookies, proxies, custom hea
 * [RetrieveQuote](docs/sdks/fixedincomepricing/README.md#retrievequote) - Retrieve Quote
 * [RetrieveFixedIncomeMarks](docs/sdks/fixedincomepricing/README.md#retrievefixedincomemarks) - Retrieve Fixed Income Marks
 
+### [HoldingsGroupManagement](docs/sdks/holdingsgroupmanagement/README.md)
+
+* [CreateHoldingsGroup](docs/sdks/holdingsgroupmanagement/README.md#createholdingsgroup) - Create Holdings Group
+* [ListHoldingsGroups](docs/sdks/holdingsgroupmanagement/README.md#listholdingsgroups) - List Holdings Groups
+* [GetHoldingsGroup](docs/sdks/holdingsgroupmanagement/README.md#getholdingsgroup) - Get Holdings Group
+* [EnrollHoldingsGroup](docs/sdks/holdingsgroupmanagement/README.md#enrollholdingsgroup) - Enroll Holdings Group
+* [ListEntitlements](docs/sdks/holdingsgroupmanagement/README.md#listentitlements) - List Holdings Group Entitlements
+* [ListRestrictions](docs/sdks/holdingsgroupmanagement/README.md#listrestrictions) - List Holdings Group Restrictions
+* [CreateRestriction](docs/sdks/holdingsgroupmanagement/README.md#createrestriction) - Create Holdings Group Restriction
+* [EndRestriction](docs/sdks/holdingsgroupmanagement/README.md#endrestriction) - End Holdings Group Restriction
+* [CloseHoldingsGroup](docs/sdks/holdingsgroupmanagement/README.md#closeholdingsgroup) - Close Holdings Group
+* [ListAvailableEnrollments](docs/sdks/holdingsgroupmanagement/README.md#listavailableenrollments) - List Available Enrollments (by Holdings Group)
+* [ListEnrollments](docs/sdks/holdingsgroupmanagement/README.md#listenrollments) - List Holdings Group Enrollments
+* [DeactivateEnrollment](docs/sdks/holdingsgroupmanagement/README.md#deactivateenrollment) - Deactivate Enrollment (Holdings Group)
+
+### [HoldingsGroupTransfers](docs/sdks/holdingsgrouptransfers/README.md)
+
+* [CreateHoldingsGroupDeposit](docs/sdks/holdingsgrouptransfers/README.md#createholdingsgroupdeposit) - Create Holdings Group Deposit
+* [GetHoldingsGroupDeposit](docs/sdks/holdingsgrouptransfers/README.md#getholdingsgroupdeposit) - Get Holdings Group Deposit
+* [CancelHoldingsGroupDeposit](docs/sdks/holdingsgrouptransfers/README.md#cancelholdingsgroupdeposit) - Cancel Holdings Group Deposit
+* [CreateHoldingsGroupWithdrawal](docs/sdks/holdingsgrouptransfers/README.md#createholdingsgroupwithdrawal) - Create Holdings Group Withdrawal
+* [GetHoldingsGroupWithdrawal](docs/sdks/holdingsgrouptransfers/README.md#getholdingsgroupwithdrawal) - Get Holdings Group Withdrawal
+* [CancelHoldingsGroupWithdrawal](docs/sdks/holdingsgrouptransfers/README.md#cancelholdingsgroupwithdrawal) - Cancel Holdings Group Withdrawal
+* [LocateHoldingsGroupReport](docs/sdks/holdingsgrouptransfers/README.md#locateholdingsgroupreport) - Locate Holdings Group Report
+
+### [IndicationOfInterests](docs/sdks/indicationofinterests/README.md)
+
+* [CreateIndicationOfInterest](docs/sdks/indicationofinterests/README.md#createindicationofinterest) - Create Indication of Interest
+* [ListIndicationOfInterests](docs/sdks/indicationofinterests/README.md#listindicationofinterests) - List Indication of Interests
+* [GetIndicationOfInterest](docs/sdks/indicationofinterests/README.md#getindicationofinterest) - Get Indication of Interest
+* [UpdateIndicationOfInterest](docs/sdks/indicationofinterests/README.md#updateindicationofinterest) - Update Indication of Interest
+* [DeleteIndicationOfInterest](docs/sdks/indicationofinterests/README.md#deleteindicationofinterest) - Delete Indication of Interest
+
 ### [InstantCashTransferICT](docs/sdks/instantcashtransferict/README.md)
 
 * [CreateIctDeposit](docs/sdks/instantcashtransferict/README.md#createictdeposit) - Create ICT Deposit
@@ -625,6 +664,7 @@ This can be a convenient way to configure timeouts, cookies, proxies, custom hea
 * [GetOptionOrder](docs/sdks/optionorders/README.md#getoptionorder) - Get Option Order
 * [CancelOptionOrder](docs/sdks/optionorders/README.md#canceloptionorder) - Cancel Option Order
 * [SetOptionExtraReportingData](docs/sdks/optionorders/README.md#setoptionextrareportingdata) - Set Option Extra Reporting Data
+* [ReportRejectedOptionOrder](docs/sdks/optionorders/README.md#reportrejectedoptionorder) - Report Rejected Option Order
 
 ### [Orders](docs/sdks/orders/README.md)
 
@@ -633,6 +673,7 @@ This can be a convenient way to configure timeouts, cookies, proxies, custom hea
 * [GetOrder](docs/sdks/orders/README.md#getorder) - Get Order
 * [CancelOrder](docs/sdks/orders/README.md#cancelorder) - Cancel Order
 * [SetExtraReportingData](docs/sdks/orders/README.md#setextrareportingdata) - Set Extra Reporting Data
+* [ReportRejectedOrder](docs/sdks/orders/README.md#reportrejectedorder) - Report Rejected Order
 * [ListCorrespondentOrders](docs/sdks/orders/README.md#listcorrespondentorders) - List Correspondent Orders
 
 ### [PersonManagement](docs/sdks/personmanagement/README.md)
@@ -669,6 +710,11 @@ This can be a convenient way to configure timeouts, cookies, proxies, custom hea
 ### [PreIPONewsEvents](docs/sdks/preiponewsevents/README.md)
 
 * [ListPreIpoCompanyNewsEvents](docs/sdks/preiponewsevents/README.md#listpreipocompanynewsevents) - List Pre IPO Company News Events
+
+### [PreIPOPrices](docs/sdks/preipoprices/README.md)
+
+* [ListPreIpoCompanyPrices](docs/sdks/preipoprices/README.md#listpreipocompanyprices) - List Pre IPO Company Prices
+* [GetPreIpoCompanyPrice](docs/sdks/preipoprices/README.md#getpreipocompanyprice) - Get Pre IPO Company Price
 
 ### [PreIPOResearchDocuments](docs/sdks/preiporesearchdocuments/README.md)
 
@@ -728,6 +774,10 @@ This can be a convenient way to configure timeouts, cookies, proxies, custom hea
 
 ### [TestSimulation](docs/sdks/testsimulation/README.md)
 
+* [ForceApproveHoldingsGroupDeposit](docs/sdks/testsimulation/README.md#forceapproveholdingsgroupdeposit) - Force Approve Holdings Group Deposit
+* [ForceRejectHoldingsGroupDeposit](docs/sdks/testsimulation/README.md#forcerejectholdingsgroupdeposit) - Force Reject Holdings Group Deposit
+* [ForceApproveHoldingsGroupWithdrawal](docs/sdks/testsimulation/README.md#forceapproveholdingsgroupwithdrawal) - Force Approve Holdings Group Withdrawal
+* [ForceRejectHoldingsGroupWithdrawal](docs/sdks/testsimulation/README.md#forcerejectholdingsgroupwithdrawal) - Force Reject Holdings Group Withdrawal
 * [SimulateCreateCheckDeposit](docs/sdks/testsimulation/README.md#simulatecreatecheckdeposit) - Simulate Check Deposit Creation
 * [ForceApproveCheckDeposit](docs/sdks/testsimulation/README.md#forceapprovecheckdeposit) - Check Deposit Approval
 * [ForceApproveAchDeposit](docs/sdks/testsimulation/README.md#forceapproveachdeposit) - ACH Deposit Approval

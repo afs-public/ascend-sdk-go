@@ -16,3 +16,4 @@ The mechanism by which the funds will be withdrawn
 | `ActivityWithdrawalTypeIct`                             | ICT                                                     |
 | `ActivityWithdrawalTypeJournal`                         | JOURNAL                                                 |
 | `ActivityWithdrawalTypeExternalAch`                     | EXTERNAL_ACH                                            |
+| `ActivityWithdrawalTypeHoldingsGroup`                   | HOLDINGS_GROUP                                          |

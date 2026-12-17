@@ -174,6 +174,8 @@ const (
 	RejectCodeRejectCodeFailReversal                               RejectCode = "REJECT_CODE_FAIL_REVERSAL"
 	RejectCodeRejectCodeReclaim                                    RejectCode = "REJECT_CODE_RECLAIM"
 	RejectCodeRejectCodeMutualFundCleanup                          RejectCode = "REJECT_CODE_MUTUAL_FUND_CLEANUP"
+	RejectCodeRejectCodePositionTransferFundDeliverer              RejectCode = "REJECT_CODE_POSITION_TRANSFER_FUND_DELIVERER"
+	RejectCodeRejectCodePositionTransferFundReceiver               RejectCode = "REJECT_CODE_POSITION_TRANSFER_FUND_RECEIVER"
 )
 
 func (e RejectCode) ToPointer() *RejectCode {

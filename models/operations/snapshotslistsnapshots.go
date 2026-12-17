@@ -7,7 +7,7 @@ import (
 )
 
 type SnapshotsListSnapshotsRequest struct {
-	// A CEL string to filter snapshot results; See the [CEL Search](https://developer.apexclearing.com/apex-fintech-solutions/docs/cel-search) page in Guides for more information;
+	// A CEL string to filter snapshot results; See the [CEL Search](https://developer.apexclearing.com/apex-fintech-solutions/docs/cel-search) page in Guides for more information; Dates outside the caller's lookback window (30 days before today through today, UTC) fail with INVALID_ARGUMENT; credentials with access to all correspondents must also include a process_date condition that names at most 31 distinct dates, or the request fails with INVALID_ARGUMENT;
 	Filter *string `queryParam:"style=form,explode=true,name=filter"`
 	// The number of snapshots to be returned per page. Defaults to 500. Maximum is 1000.
 	PageSize *int `queryParam:"style=form,explode=true,name=page_size"`
@@ -40,7 +40,7 @@ type SnapshotsListSnapshotsResponse struct {
 	HTTPMeta components.HTTPMetadata `json:"-"`
 	// OK
 	ListSnapshotsResponse *components.ListSnapshotsResponse
-	// INVALID_ARGUMENT: The request is invalid.
+	// INVALID_ARGUMENT: The request is invalid, or, for credentials with access to all correspondents, the filter does not limit process_date to at most 31 distinct dates.
 	Status *components.Status
 
 	Next func() (*SnapshotsListSnapshotsResponse, error)

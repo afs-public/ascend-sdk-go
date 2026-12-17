@@ -25,6 +25,7 @@ const (
 	MechanismTpj                  Mechanism = "TPJ"
 	MechanismWire                 Mechanism = "WIRE"
 	MechanismExternalAch          Mechanism = "EXTERNAL_ACH"
+	MechanismHoldingsGroup        Mechanism = "HOLDINGS_GROUP"
 )
 
 func (e Mechanism) ToPointer() *Mechanism {
@@ -61,6 +62,8 @@ func (e *Mechanism) UnmarshalJSON(data []byte) error {
 	case "WIRE":
 		fallthrough
 	case "EXTERNAL_ACH":
+		fallthrough
+	case "HOLDINGS_GROUP":
 		*e = Mechanism(v)
 		return nil
 	default:

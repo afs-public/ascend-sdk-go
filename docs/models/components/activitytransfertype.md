@@ -18,3 +18,5 @@ Provides more granular detail on the purpose of transfer
 | `ActivityTransferTypeStockReward`             | STOCK_REWARD                                  |
 | `ActivityTransferTypeTokenizationTransfer`    | TOKENIZATION_TRANSFER                         |
 | `ActivityTransferTypeEscheatment`             | ESCHEATMENT                                   |
+| `ActivityTransferTypeRetirementJournal`       | RETIREMENT_JOURNAL                            |
+| `ActivityTransferTypePositionTransfer`        | POSITION_TRANSFER                             |

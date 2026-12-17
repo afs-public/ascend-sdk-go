@@ -32,6 +32,7 @@ const (
 	CalculateCashBalanceResponseTransferSummaryMechanismTpj                  CalculateCashBalanceResponseTransferSummaryMechanism = "TPJ"
 	CalculateCashBalanceResponseTransferSummaryMechanismWire                 CalculateCashBalanceResponseTransferSummaryMechanism = "WIRE"
 	CalculateCashBalanceResponseTransferSummaryMechanismExternalAch          CalculateCashBalanceResponseTransferSummaryMechanism = "EXTERNAL_ACH"
+	CalculateCashBalanceResponseTransferSummaryMechanismHoldingsGroup        CalculateCashBalanceResponseTransferSummaryMechanism = "HOLDINGS_GROUP"
 )
 
 func (e CalculateCashBalanceResponseTransferSummaryMechanism) ToPointer() *CalculateCashBalanceResponseTransferSummaryMechanism {

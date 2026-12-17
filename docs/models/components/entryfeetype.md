@@ -53,3 +53,4 @@ Enum providing additional information about the type of fee being charged
 | `EntryFeeTypeConfirm`                             | CONFIRM                                           |
 | `EntryFeeTypeClearing`                            | CLEARING                                          |
 | `EntryFeeTypePromotionalCreditClawback`           | PROMOTIONAL_CREDIT_CLAWBACK                       |
+| `EntryFeeTypeSettlement`                          | SETTLEMENT                                        |

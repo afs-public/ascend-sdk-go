@@ -49,6 +49,8 @@ type AccountRequestUpdate struct {
 	Parties []PartyRequestUpdate `json:"parties,omitempty"`
 	// The primary registered representative for the account
 	PrimaryRegisteredRepID *string `json:"primary_registered_rep_id,omitempty"`
+	// Describes the origins of funds deposited into this account for KYC purposes; Each entry names one source category with an optional elaboration; Foreign and enhanced-due-diligence enrollments also capture this as free text on their enrollment metadata
+	SourcesOfFunds []FinancialSourceUpdate `json:"sources_of_funds,omitempty"`
 	// The account tax profile.
 	TaxProfile *AccountTaxProfileUpdate `json:"tax_profile,omitempty"`
 	// A list of persons designated to verify the well being of the account holder.
@@ -139,6 +141,13 @@ func (o *AccountRequestUpdate) GetPrimaryRegisteredRepID() *string {
 		return nil
 	}
 	return o.PrimaryRegisteredRepID
+}
+
+func (o *AccountRequestUpdate) GetSourcesOfFunds() []FinancialSourceUpdate {
+	if o == nil {
+		return nil
+	}
+	return o.SourcesOfFunds
 }
 
 func (o *AccountRequestUpdate) GetTaxProfile() *AccountTaxProfileUpdate {

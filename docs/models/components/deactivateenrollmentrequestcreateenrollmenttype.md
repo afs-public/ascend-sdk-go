@@ -42,3 +42,4 @@ Otherwise, must be empty.
 | `DeactivateEnrollmentRequestCreateEnrollmentTypeRegistrationFutures`                   | REGISTRATION_FUTURES                                                                   |
 | `DeactivateEnrollmentRequestCreateEnrollmentTypeEventContractsKalshi`                  | EVENT_CONTRACTS_KALSHI                                                                 |
 | `DeactivateEnrollmentRequestCreateEnrollmentTypeRegistrationCustodialIraRoth`          | REGISTRATION_CUSTODIAL_IRA_ROTH                                                        |
+| `DeactivateEnrollmentRequestCreateEnrollmentTypeRegistrationHoldingsGroup`             | REGISTRATION_HOLDINGS_GROUP                                                            |

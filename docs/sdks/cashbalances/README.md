@@ -68,4 +68,5 @@ func main() {
 | Error Type         | Status Code        | Content Type       |
 | ------------------ | ------------------ | ------------------ |
 | sdkerrors.Status   | 400, 403           | application/json   |
+| sdkerrors.Status   | 503, 504           | application/json   |
 | sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |

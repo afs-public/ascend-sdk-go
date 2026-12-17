@@ -20,7 +20,7 @@ func (o *AccruedInterestAmount) GetValue() *string {
 	return o.Value
 }
 
-// GrossCreditAmount - The net currency amount exchanged in this transaction, in the order currency. Will only be present for orders of Fixed Income assets.
+// GrossCreditAmount - The markup or markdown gross credit on this execution, in the order currency. Will only be present for orders of Fixed Income assets.
 type GrossCreditAmount struct {
 	// The decimal value, as a string; Refer to [Google’s Decimal type protocol buffer](https://github.com/googleapis/googleapis/blob/40203ca1880849480bbff7b8715491060bbccdf1/google/type/decimal.proto#L33) for details
 	Value *string `json:"value,omitempty"`
@@ -78,7 +78,7 @@ type TradingExecutions struct {
 	ExecutedTime *time.Time `json:"executed_time,omitempty"`
 	// This id field represents the unique id of the execution
 	ExecutionID *string `json:"execution_id,omitempty"`
-	// The net currency amount exchanged in this transaction, in the order currency. Will only be present for orders of Fixed Income assets.
+	// The markup or markdown gross credit on this execution, in the order currency. Will only be present for orders of Fixed Income assets.
 	GrossCreditAmount *GrossCreditAmount `json:"gross_credit_amount,omitempty"`
 	// The prevailing market price of the asset, without fees or commissions, up to 8 decimal places. Will only be present for orders of Fixed Income assets.
 	PrevailingMarketPrice *PrevailingMarketPrice `json:"prevailing_market_price,omitempty"`
