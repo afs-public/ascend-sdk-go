@@ -23,3 +23,5 @@ The reject code
 | `RejectTransferResponseRejectCodeRejectCodeFailReversal`                               | REJECT_CODE_FAIL_REVERSAL                                                              |
 | `RejectTransferResponseRejectCodeRejectCodeReclaim`                                    | REJECT_CODE_RECLAIM                                                                    |
 | `RejectTransferResponseRejectCodeRejectCodeMutualFundCleanup`                          | REJECT_CODE_MUTUAL_FUND_CLEANUP                                                        |
+| `RejectTransferResponseRejectCodeRejectCodePositionTransferFundDeliverer`              | REJECT_CODE_POSITION_TRANSFER_FUND_DELIVERER                                           |
+| `RejectTransferResponseRejectCodeRejectCodePositionTransferFundReceiver`               | REJECT_CODE_POSITION_TRANSFER_FUND_RECEIVER                                            |

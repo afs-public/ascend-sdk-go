@@ -2,7 +2,7 @@
 
 package components
 
-// SearchOpenLotsRequestCreateIdentifierType - The type of the identifier provided in the identifier field. Please include an identifier_type if you are using an identifier. (-- api-linter: core::0140::abbreviations=disabled   aip.dev/not-precedent: Aligning with apex api standard for identifiers)
+// SearchOpenLotsRequestCreateIdentifierType - The type of the identifier provided in the identifier field. Please include an identifier_type if you are using an identifier.
 type SearchOpenLotsRequestCreateIdentifierType string
 
 const (
@@ -18,9 +18,9 @@ func (e SearchOpenLotsRequestCreateIdentifierType) ToPointer() *SearchOpenLotsRe
 
 // SearchOpenLotsRequestCreate - Request message for retrieving open lots.
 type SearchOpenLotsRequestCreate struct {
-	// The security identifiers (see identifier_type) to filter open lots for one or more securities. If not specified, open lots meeting all other request criteria are returned regardless of security. (-- api-linter: core::0140::abbreviations=disabled   aip.dev/not-precedent: Aligning with apex api standard for identifiers)
+	// The security identifiers (see identifier_type) to filter open lots for one or more securities. If not specified, open lots meeting all other request criteria are returned regardless of security.
 	Identifier *string `json:"identifier,omitempty"`
-	// The type of the identifier provided in the identifier field. Please include an identifier_type if you are using an identifier. (-- api-linter: core::0140::abbreviations=disabled   aip.dev/not-precedent: Aligning with apex api standard for identifiers)
+	// The type of the identifier provided in the identifier field. Please include an identifier_type if you are using an identifier.
 	IdentifierType *SearchOpenLotsRequestCreateIdentifierType `json:"identifier_type,omitempty"`
 	// Default page_size is 100, max page_size is 1000. Please note that the page_size must remain constant across all the requests when using a page_token to retrieve results of a given page.
 	PageSize *int `json:"page_size,omitempty"`

@@ -28,13 +28,26 @@ func (o *AvailableLiquidityAmount) GetValue() *string {
 	return o.Value
 }
 
-// FullyPaidUnsettledFundsAmount - The account's fully paid unsettled funds in USD. Fully paid unsettled funds are proceeds from sales of assets paid for with cash and not bought on margin. If `include_fully_paid_unsettled_funds` is `false`, this value is **subtracted** from `open_balance_amount` and `open_liquidity_amount` to calculate `available_cash_to_withdraw_amount` and `available_liquidity_amount`. This value is always non-negative.
+// FullyPaidUnsettledFundsAmount - The account's fully paid unsettled funds in USD. This value is always non-negative. A realtime value of zero may mean the amount was not computed; it does not necessarily mean there are no unsettled sale proceeds.
 type FullyPaidUnsettledFundsAmount struct {
 	// The decimal value, as a string; Refer to [Google’s Decimal type protocol buffer](https://github.com/googleapis/googleapis/blob/40203ca1880849480bbff7b8715491060bbccdf1/google/type/decimal.proto#L33) for details
 	Value *string `json:"value,omitempty"`
 }
 
 func (o *FullyPaidUnsettledFundsAmount) GetValue() *string {
+	if o == nil {
+		return nil
+	}
+	return o.Value
+}
+
+// NoLeverageAvailableCashToWithdrawAmount - The account's real-time available cash to withdraw without margin borrowing, in USD. Cash deposit holds are applied to this balance. This value can be negative. Returned for accounts eligible for live balances when fully leveraged withdrawal calculations are enabled. Otherwise, this field is omitted.
+type NoLeverageAvailableCashToWithdrawAmount struct {
+	// The decimal value, as a string; Refer to [Google’s Decimal type protocol buffer](https://github.com/googleapis/googleapis/blob/40203ca1880849480bbff7b8715491060bbccdf1/google/type/decimal.proto#L33) for details
+	Value *string `json:"value,omitempty"`
+}
+
+func (o *NoLeverageAvailableCashToWithdrawAmount) GetValue() *string {
 	if o == nil {
 		return nil
 	}
@@ -153,9 +166,9 @@ type CalculateCashBalanceResponse struct {
 	AvailableCashToWithdrawAmount *AvailableCashToWithdrawAmount `json:"available_cash_to_withdraw_amount,omitempty"`
 	// The account's available liquidity in USD including the value of cash and equity positions. It is calculated based on the `open_liquidity_amount` and account activity. This value can be negative.
 	AvailableLiquidityAmount *AvailableLiquidityAmount `json:"available_liquidity_amount,omitempty"`
-	// The account's fully paid unsettled funds in USD. Fully paid unsettled funds are proceeds from sales of assets paid for with cash and not bought on margin. If `include_fully_paid_unsettled_funds` is `false`, this value is **subtracted** from `open_balance_amount` and `open_liquidity_amount` to calculate `available_cash_to_withdraw_amount` and `available_liquidity_amount`. This value is always non-negative.
+	// The account's fully paid unsettled funds in USD. This value is always non-negative. A realtime value of zero may mean the amount was not computed; it does not necessarily mean there are no unsettled sale proceeds.
 	FullyPaidUnsettledFundsAmount *FullyPaidUnsettledFundsAmount `json:"fully_paid_unsettled_funds_amount,omitempty"`
-	// Whether fully paid unsettled funds are included in balances.
+	// Whether fully paid unsettled funds are included in available balances. When false, the reported amount is deducted when calculating `available_cash_to_withdraw_amount` and `available_liquidity_amount` for CASH accounts.
 	IncludeFullyPaidUnsettledFunds *bool `json:"include_fully_paid_unsettled_funds,omitempty"`
 	// The account's intraday buy trades. The net amounts are **subtracted** from `open_balance_amount` and `open_liquidity_amount` to calculate `available_cash_to_withdraw_amount` and `available_liquidity_amount`. Since trades have positive amounts, the calculated values will **decrease**.
 	IntradayBuyTrades []CalculateCashBalanceResponseTradeSummary `json:"intraday_buy_trades,omitempty"`
@@ -165,6 +178,8 @@ type CalculateCashBalanceResponse struct {
 	IntradayReturns []CalculateCashBalanceResponseTransferSummary `json:"intraday_returns,omitempty"`
 	// The account's intraday withdrawals that have posted to the ledger. The amounts are **added** to `open_balance_amount` and `open_liquidity_amount` to calculate `available_cash_to_withdraw_amount` and `available_liquidity_amount`. Since withdrawals have negative amounts, the calculated values will **decrease**.
 	IntradayWithdrawals []CalculateCashBalanceResponseTransferSummary `json:"intraday_withdrawals,omitempty"`
+	// The account's real-time available cash to withdraw without margin borrowing, in USD. Cash deposit holds are applied to this balance. This value can be negative. Returned for accounts eligible for live balances when fully leveraged withdrawal calculations are enabled. Otherwise, this field is omitted.
+	NoLeverageAvailableCashToWithdrawAmount *NoLeverageAvailableCashToWithdrawAmount `json:"no_leverage_available_cash_to_withdraw_amount,omitempty"`
 	// The account's starting cash balance for the day in USD as calculated by the margin system. It is used as the base to calculate `available_cash_to_withdraw_amount`. This value is always non-negative.
 	OpenBalanceAmount *OpenBalanceAmount `json:"open_balance_amount,omitempty"`
 	// The account's open buy orders. The expected notional ceilings are **subtracted** from `open_balance_amount` and `open_liquidity_amount` to calculate `available_cash_to_withdraw_amount` and `available_liquidity_amount`. Since open orders have positive expected notional ceilings, the calculated values will **decrease**.
@@ -250,6 +265,13 @@ func (o *CalculateCashBalanceResponse) GetIntradayWithdrawals() []CalculateCashB
 		return nil
 	}
 	return o.IntradayWithdrawals
+}
+
+func (o *CalculateCashBalanceResponse) GetNoLeverageAvailableCashToWithdrawAmount() *NoLeverageAvailableCashToWithdrawAmount {
+	if o == nil {
+		return nil
+	}
+	return o.NoLeverageAvailableCashToWithdrawAmount
 }
 
 func (o *CalculateCashBalanceResponse) GetOpenBalanceAmount() *OpenBalanceAmount {

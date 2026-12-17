@@ -65,6 +65,7 @@ const (
 	FeeTypeConfirm                             FeeType = "CONFIRM"
 	FeeTypeClearing                            FeeType = "CLEARING"
 	FeeTypePromotionalCreditClawback           FeeType = "PROMOTIONAL_CREDIT_CLAWBACK"
+	FeeTypeSettlement                          FeeType = "SETTLEMENT"
 )
 
 func (e FeeType) ToPointer() *FeeType {

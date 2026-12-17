@@ -37,6 +37,7 @@ const (
 	EnrollmentTypeRegistrationFutures                   EnrollmentType = "REGISTRATION_FUTURES"
 	EnrollmentTypeEventContractsKalshi                  EnrollmentType = "EVENT_CONTRACTS_KALSHI"
 	EnrollmentTypeRegistrationCustodialIraRoth          EnrollmentType = "REGISTRATION_CUSTODIAL_IRA_ROTH"
+	EnrollmentTypeRegistrationHoldingsGroup             EnrollmentType = "REGISTRATION_HOLDINGS_GROUP"
 )
 
 func (e EnrollmentType) ToPointer() *EnrollmentType {

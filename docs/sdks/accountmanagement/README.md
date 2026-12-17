@@ -20,6 +20,7 @@
 * [UpdateInterestedParty](#updateinterestedparty) - Update Interested Party
 * [DeleteInterestedParty](#deleteinterestedparty) - Delete Interested Party
 * [ListAvailableRestrictions](#listavailablerestrictions) - List Available Restrictions
+* [ListRestrictions](#listrestrictions) - List Restrictions
 * [CreateRestriction](#createrestriction) - Create Restriction
 * [EndRestriction](#endrestriction) - End Restriction
 * [CreateNote](#createnote) - Create Note (Account)
@@ -1012,6 +1013,75 @@ func main() {
 ### Response
 
 **[*operations.AccountsListAvailableRestrictionsResponse](../../models/operations/accountslistavailablerestrictionsresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.Status   | 400, 403, 404      | application/json   |
+| sdkerrors.Status   | 500, 503           | application/json   |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
+## ListRestrictions
+
+Gets a list of Restrictions on an Account, including both active and historical restrictions.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="Accounts_ListRestrictions" method="get" path="/accounts/v1/accounts/{account_id}/restrictions" -->
+```go
+package main
+
+import(
+	"context"
+	ascendsdkgo "github.com/afs-public/ascend-sdk-go"
+	"github.com/afs-public/ascend-sdk-go/models/components"
+	"github.com/afs-public/ascend-sdk-go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := ascendsdkgo.New(
+        ascendsdkgo.WithSecurity(components.Security{
+            APIKey: ascendsdkgo.String("ABCDEFGHIJ0123456789abcdefghij0123456789"),
+            ServiceAccountCreds: &components.ServiceAccountCreds{
+                PrivateKey: "-----BEGIN PRIVATE KEY--{OMITTED FOR BREVITY}",
+                Name: "FinFirm",
+                Organization: "correspondents/00000000-0000-0000-0000-000000000000",
+                Type: "serviceAccount",
+            },
+        }),
+    )
+
+    res, err := s.AccountManagement.ListRestrictions(ctx, operations.AccountsListRestrictionsRequest{
+        AccountID: "01HC3MAQ4DR9QN1V8MJ4CN1HMK",
+        PageSize: ascendsdkgo.Int(50),
+        PageToken: ascendsdkgo.String("4ZHd3wAaMD1IQ0ZKS2BKV0FSRVdLW4VLWkY1R1B3MU4"),
+        OrderBy: ascendsdkgo.String("create_time desc"),
+        Filter: ascendsdkgo.String("active == true"),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.ListRestrictionsResponse != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                | Type                                                                                                     | Required                                                                                                 | Description                                                                                              |
+| -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                    | [context.Context](https://pkg.go.dev/context#Context)                                                    | :heavy_check_mark:                                                                                       | The context to use for the request.                                                                      |
+| `request`                                                                                                | [operations.AccountsListRestrictionsRequest](../../models/operations/accountslistrestrictionsrequest.md) | :heavy_check_mark:                                                                                       | The request object to use for the request.                                                               |
+| `opts`                                                                                                   | [][operations.Option](../../models/operations/option.md)                                                 | :heavy_minus_sign:                                                                                       | The options for this request.                                                                            |
+
+### Response
+
+**[*operations.AccountsListRestrictionsResponse](../../models/operations/accountslistrestrictionsresponse.md), error**
 
 ### Errors
 

@@ -1290,6 +1290,10 @@ const (
 	SubtypeRedemptionOfWarrants               Subtype = "REDEMPTION_OF_WARRANTS"
 	SubtypeInterimPayment                     Subtype = "INTERIM_PAYMENT"
 	SubtypeFinalPayment                       Subtype = "FINAL_PAYMENT"
+	SubtypeFullPrerefunding                   Subtype = "FULL_PREREFUNDING"
+	SubtypePartialPrerefunding                Subtype = "PARTIAL_PREREFUNDING"
+	SubtypePartialDefeasance                  Subtype = "PARTIAL_DEFEASANCE"
+	SubtypeSelfTender                         Subtype = "SELF_TENDER"
 )
 
 func (e Subtype) ToPointer() *Subtype {
@@ -1833,6 +1837,7 @@ const (
 	EntryDepositTypeIct                             EntryDepositType = "ICT"
 	EntryDepositTypeJournal                         EntryDepositType = "JOURNAL"
 	EntryDepositTypeExternalAch                     EntryDepositType = "EXTERNAL_ACH"
+	EntryDepositTypeHoldingsGroup                   EntryDepositType = "HOLDINGS_GROUP"
 )
 
 func (e EntryDepositType) ToPointer() *EntryDepositType {
@@ -2282,6 +2287,7 @@ const (
 	EntryFeeTypeConfirm                             EntryFeeType = "CONFIRM"
 	EntryFeeTypeClearing                            EntryFeeType = "CLEARING"
 	EntryFeeTypePromotionalCreditClawback           EntryFeeType = "PROMOTIONAL_CREDIT_CLAWBACK"
+	EntryFeeTypeSettlement                          EntryFeeType = "SETTLEMENT"
 )
 
 func (e EntryFeeType) ToPointer() *EntryFeeType {
@@ -3267,6 +3273,10 @@ const (
 	EntrySubtypeRedemptionOfWarrants               EntrySubtype = "REDEMPTION_OF_WARRANTS"
 	EntrySubtypeInterimPayment                     EntrySubtype = "INTERIM_PAYMENT"
 	EntrySubtypeFinalPayment                       EntrySubtype = "FINAL_PAYMENT"
+	EntrySubtypeFullPrerefunding                   EntrySubtype = "FULL_PREREFUNDING"
+	EntrySubtypePartialPrerefunding                EntrySubtype = "PARTIAL_PREREFUNDING"
+	EntrySubtypePartialDefeasance                  EntrySubtype = "PARTIAL_DEFEASANCE"
+	EntrySubtypeSelfTender                         EntrySubtype = "SELF_TENDER"
 )
 
 func (e EntrySubtype) ToPointer() *EntrySubtype {
@@ -3356,6 +3366,10 @@ func (o *Liquidation) GetSubtype() *EntrySubtype {
 		return nil
 	}
 	return o.Subtype
+}
+
+// MarkToMarket - Used to record daily mark-to-market adjustments for short positions
+type MarkToMarket struct {
 }
 
 // EntryMaturityCashRate - The rate (raw value, not a percentage, example: 50% will be .5 in this field) at which cash will be disbursed to the shareholder
@@ -4206,6 +4220,210 @@ func (o *EntryPrice) GetValue() *string {
 	return o.Value
 }
 
+// EntryPrincipalPaydownCashRate - The rate (raw value, not a percentage, example: 50% will be .5 in this field) at which cash will be disbursed per unit
+type EntryPrincipalPaydownCashRate struct {
+	// The decimal value, as a string; Refer to [Google’s Decimal type protocol buffer](https://github.com/googleapis/googleapis/blob/40203ca1880849480bbff7b8715491060bbccdf1/google/type/decimal.proto#L33) for details
+	Value *string `json:"value,omitempty"`
+}
+
+func (o *EntryPrincipalPaydownCashRate) GetValue() *string {
+	if o == nil {
+		return nil
+	}
+	return o.Value
+}
+
+// EntryPrincipalPaydownCorporateActionGeneralInformation - Common fields for corporate actions
+type EntryPrincipalPaydownCorporateActionGeneralInformation struct {
+	// A unique alphanumeric value that is assigned to uniquely identify each corporate action event
+	CorporateActionID *string `json:"corporate_action_id,omitempty"`
+	// Asset Id of the new security after the corporate action event is processed
+	DisbursedAssetID *string `json:"disbursed_asset_id,omitempty"`
+	// When populated, the name of the issuer of a security and additional descriptive information about the new security after the corporate action event is processed
+	DisbursedCusip *string `json:"disbursed_cusip,omitempty"`
+	// When populated, the name of the issuer of a security and additional descriptive information about the new security after the corporate action event is processed
+	DisbursedSymbolDescription *string `json:"disbursed_symbol_description,omitempty"`
+	// Asset Id of the existing security before the corporate action event is processed
+	TargetAssetID *string `json:"target_asset_id,omitempty"`
+	// External Identifier of the existing security before the corporate action event is processed
+	TargetCusip *string `json:"target_cusip,omitempty"`
+	// Name of the issuer of a security and additional descriptive information about the existing security before the corporate action event is processed
+	TargetSymbolDescription *string `json:"target_symbol_description,omitempty"`
+}
+
+func (o *EntryPrincipalPaydownCorporateActionGeneralInformation) GetCorporateActionID() *string {
+	if o == nil {
+		return nil
+	}
+	return o.CorporateActionID
+}
+
+func (o *EntryPrincipalPaydownCorporateActionGeneralInformation) GetDisbursedAssetID() *string {
+	if o == nil {
+		return nil
+	}
+	return o.DisbursedAssetID
+}
+
+func (o *EntryPrincipalPaydownCorporateActionGeneralInformation) GetDisbursedCusip() *string {
+	if o == nil {
+		return nil
+	}
+	return o.DisbursedCusip
+}
+
+func (o *EntryPrincipalPaydownCorporateActionGeneralInformation) GetDisbursedSymbolDescription() *string {
+	if o == nil {
+		return nil
+	}
+	return o.DisbursedSymbolDescription
+}
+
+func (o *EntryPrincipalPaydownCorporateActionGeneralInformation) GetTargetAssetID() *string {
+	if o == nil {
+		return nil
+	}
+	return o.TargetAssetID
+}
+
+func (o *EntryPrincipalPaydownCorporateActionGeneralInformation) GetTargetCusip() *string {
+	if o == nil {
+		return nil
+	}
+	return o.TargetCusip
+}
+
+func (o *EntryPrincipalPaydownCorporateActionGeneralInformation) GetTargetSymbolDescription() *string {
+	if o == nil {
+		return nil
+	}
+	return o.TargetSymbolDescription
+}
+
+// EntryPrincipalPaydownPaymentDate - The anticipated payment date at the depository
+type EntryPrincipalPaydownPaymentDate struct {
+	// Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant.
+	Day *int `json:"day,omitempty"`
+	// Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day.
+	Month *int `json:"month,omitempty"`
+	// Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year.
+	Year *int `json:"year,omitempty"`
+}
+
+func (o *EntryPrincipalPaydownPaymentDate) GetDay() *int {
+	if o == nil {
+		return nil
+	}
+	return o.Day
+}
+
+func (o *EntryPrincipalPaydownPaymentDate) GetMonth() *int {
+	if o == nil {
+		return nil
+	}
+	return o.Month
+}
+
+func (o *EntryPrincipalPaydownPaymentDate) GetYear() *int {
+	if o == nil {
+		return nil
+	}
+	return o.Year
+}
+
+// EntryPrincipalPaydownRecordDate - The date on which positions are recorded in order to calculate entitlement
+type EntryPrincipalPaydownRecordDate struct {
+	// Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant.
+	Day *int `json:"day,omitempty"`
+	// Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day.
+	Month *int `json:"month,omitempty"`
+	// Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year.
+	Year *int `json:"year,omitempty"`
+}
+
+func (o *EntryPrincipalPaydownRecordDate) GetDay() *int {
+	if o == nil {
+		return nil
+	}
+	return o.Day
+}
+
+func (o *EntryPrincipalPaydownRecordDate) GetMonth() *int {
+	if o == nil {
+		return nil
+	}
+	return o.Month
+}
+
+func (o *EntryPrincipalPaydownRecordDate) GetYear() *int {
+	if o == nil {
+		return nil
+	}
+	return o.Year
+}
+
+// EntryPrincipalPaydownSettled - Corresponds to the position's settled quantity
+type EntryPrincipalPaydownSettled struct {
+	// The decimal value, as a string; Refer to [Google’s Decimal type protocol buffer](https://github.com/googleapis/googleapis/blob/40203ca1880849480bbff7b8715491060bbccdf1/google/type/decimal.proto#L33) for details
+	Value *string `json:"value,omitempty"`
+}
+
+func (o *EntryPrincipalPaydownSettled) GetValue() *string {
+	if o == nil {
+		return nil
+	}
+	return o.Value
+}
+
+// PrincipalPaydown - Used to record principal payments on fixed income pool factor securities
+type PrincipalPaydown struct {
+	// The rate (raw value, not a percentage, example: 50% will be .5 in this field) at which cash will be disbursed per unit
+	CashRate *EntryPrincipalPaydownCashRate `json:"cash_rate,omitempty"`
+	// Common fields for corporate actions
+	CorporateActionGeneralInformation *EntryPrincipalPaydownCorporateActionGeneralInformation `json:"corporate_action_general_information,omitempty"`
+	// The anticipated payment date at the depository
+	PaymentDate *EntryPrincipalPaydownPaymentDate `json:"payment_date,omitempty"`
+	// The date on which positions are recorded in order to calculate entitlement
+	RecordDate *EntryPrincipalPaydownRecordDate `json:"record_date,omitempty"`
+	// Corresponds to the position's settled quantity
+	Settled *EntryPrincipalPaydownSettled `json:"settled,omitempty"`
+}
+
+func (o *PrincipalPaydown) GetCashRate() *EntryPrincipalPaydownCashRate {
+	if o == nil {
+		return nil
+	}
+	return o.CashRate
+}
+
+func (o *PrincipalPaydown) GetCorporateActionGeneralInformation() *EntryPrincipalPaydownCorporateActionGeneralInformation {
+	if o == nil {
+		return nil
+	}
+	return o.CorporateActionGeneralInformation
+}
+
+func (o *PrincipalPaydown) GetPaymentDate() *EntryPrincipalPaydownPaymentDate {
+	if o == nil {
+		return nil
+	}
+	return o.PaymentDate
+}
+
+func (o *PrincipalPaydown) GetRecordDate() *EntryPrincipalPaydownRecordDate {
+	if o == nil {
+		return nil
+	}
+	return o.RecordDate
+}
+
+func (o *PrincipalPaydown) GetSettled() *EntryPrincipalPaydownSettled {
+	if o == nil {
+		return nil
+	}
+	return o.Settled
+}
+
 // EntryProcessDate - The date that the entry was booked on
 type EntryProcessDate struct {
 	// Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant.
@@ -4237,7 +4455,7 @@ func (o *EntryProcessDate) GetYear() *int {
 	return o.Year
 }
 
-// EntryQuantity - The quantity of shares bought, sold, or moved. For entries/ activities involving Fixed Income assets, quantity is expressed as par value Required for trades and memos, optional for movements.
+// EntryQuantity - The quantity of shares bought, sold, or moved. For entries/ activities involving Fixed Income assets, quantity is expressed as par valueRequired for trades and memos, optional for movements.
 type EntryQuantity struct {
 	// The decimal value, as a string; Refer to [Google’s Decimal type protocol buffer](https://github.com/googleapis/googleapis/blob/40203ca1880849480bbff7b8715491060bbccdf1/google/type/decimal.proto#L33) for details
 	Value *string `json:"value,omitempty"`
@@ -4431,6 +4649,10 @@ const (
 	EntryRedemptionFullSubtypeRedemptionOfWarrants               EntryRedemptionFullSubtype = "REDEMPTION_OF_WARRANTS"
 	EntryRedemptionFullSubtypeInterimPayment                     EntryRedemptionFullSubtype = "INTERIM_PAYMENT"
 	EntryRedemptionFullSubtypeFinalPayment                       EntryRedemptionFullSubtype = "FINAL_PAYMENT"
+	EntryRedemptionFullSubtypeFullPrerefunding                   EntryRedemptionFullSubtype = "FULL_PREREFUNDING"
+	EntryRedemptionFullSubtypePartialPrerefunding                EntryRedemptionFullSubtype = "PARTIAL_PREREFUNDING"
+	EntryRedemptionFullSubtypePartialDefeasance                  EntryRedemptionFullSubtype = "PARTIAL_DEFEASANCE"
+	EntryRedemptionFullSubtypeSelfTender                         EntryRedemptionFullSubtype = "SELF_TENDER"
 )
 
 func (e EntryRedemptionFullSubtype) ToPointer() *EntryRedemptionFullSubtype {
@@ -4633,6 +4855,55 @@ func (o *EntryRedemptionPartialQuantity) GetValue() *string {
 	return o.Value
 }
 
+// EntryRedemptionPartialSubtype - Corresponds to the subtype of corporate action type
+type EntryRedemptionPartialSubtype string
+
+const (
+	EntryRedemptionPartialSubtypeCorporateactionsubtypeUnspecified  EntryRedemptionPartialSubtype = "CORPORATEACTIONSUBTYPE_UNSPECIFIED"
+	EntryRedemptionPartialSubtypeAdditionalDividend                 EntryRedemptionPartialSubtype = "ADDITIONAL_DIVIDEND"
+	EntryRedemptionPartialSubtypeApproximateRate                    EntryRedemptionPartialSubtype = "APPROXIMATE_RATE"
+	EntryRedemptionPartialSubtypeDividendArrears                    EntryRedemptionPartialSubtype = "DIVIDEND_ARREARS"
+	EntryRedemptionPartialSubtypeDividendCancelled                  EntryRedemptionPartialSubtype = "DIVIDEND_CANCELLED"
+	EntryRedemptionPartialSubtypeDividendPaymentTaxClassifications  EntryRedemptionPartialSubtype = "DIVIDEND_PAYMENT_TAX_CLASSIFICATIONS"
+	EntryRedemptionPartialSubtypeDividendRescinded                  EntryRedemptionPartialSubtype = "DIVIDEND_RESCINDED"
+	EntryRedemptionPartialSubtypeEstimatedReturnOfCapital           EntryRedemptionPartialSubtype = "ESTIMATED_RETURN_OF_CAPITAL"
+	EntryRedemptionPartialSubtypeEstimatedReturnOfCapitalPlusIncome EntryRedemptionPartialSubtype = "ESTIMATED_RETURN_OF_CAPITAL_PLUS_INCOME"
+	EntryRedemptionPartialSubtypeExtraDividend                      EntryRedemptionPartialSubtype = "EXTRA_DIVIDEND"
+	EntryRedemptionPartialSubtypeExtraDividendPlusIncome            EntryRedemptionPartialSubtype = "EXTRA_DIVIDEND_PLUS_INCOME"
+	EntryRedemptionPartialSubtypeFinalPaymentTransferBooksAreClosed EntryRedemptionPartialSubtype = "FINAL_PAYMENT_TRANSFER_BOOKS_ARE_CLOSED"
+	EntryRedemptionPartialSubtypeGrossRate                          EntryRedemptionPartialSubtype = "GROSS_RATE"
+	EntryRedemptionPartialSubtypeInitialDividend                    EntryRedemptionPartialSubtype = "INITIAL_DIVIDEND"
+	EntryRedemptionPartialSubtypeInitialDividendLongPeriod          EntryRedemptionPartialSubtype = "INITIAL_DIVIDEND_LONG_PERIOD"
+	EntryRedemptionPartialSubtypeInitialDividendShortPeriod         EntryRedemptionPartialSubtype = "INITIAL_DIVIDEND_SHORT_PERIOD"
+	EntryRedemptionPartialSubtypeLimitedPartnershipDistribution     EntryRedemptionPartialSubtype = "LIMITED_PARTNERSHIP_DISTRIBUTION"
+	EntryRedemptionPartialSubtypeLiquidation                        EntryRedemptionPartialSubtype = "LIQUIDATION"
+	EntryRedemptionPartialSubtypeNetRate                            EntryRedemptionPartialSubtype = "NET_RATE"
+	EntryRedemptionPartialSubtypeOther                              EntryRedemptionPartialSubtype = "OTHER"
+	EntryRedemptionPartialSubtypeProceedsFromSaleOfRights           EntryRedemptionPartialSubtype = "PROCEEDS_FROM_SALE_OF_RIGHTS"
+	EntryRedemptionPartialSubtypeRegularDividend                    EntryRedemptionPartialSubtype = "REGULAR_DIVIDEND"
+	EntryRedemptionPartialSubtypeReturnOfCapital                    EntryRedemptionPartialSubtype = "RETURN_OF_CAPITAL"
+	EntryRedemptionPartialSubtypeReturnOfCapitalPlusIncome          EntryRedemptionPartialSubtype = "RETURN_OF_CAPITAL_PLUS_INCOME"
+	EntryRedemptionPartialSubtypeSpecialDividend                    EntryRedemptionPartialSubtype = "SPECIAL_DIVIDEND"
+	EntryRedemptionPartialSubtypeSpecialDividendPlusIncome          EntryRedemptionPartialSubtype = "SPECIAL_DIVIDEND_PLUS_INCOME"
+	EntryRedemptionPartialSubtypeYearEndDividend                    EntryRedemptionPartialSubtype = "YEAR_END_DIVIDEND"
+	EntryRedemptionPartialSubtypeYearEndDividendPlusIncome          EntryRedemptionPartialSubtype = "YEAR_END_DIVIDEND_PLUS_INCOME"
+	EntryRedemptionPartialSubtypePartial                            EntryRedemptionPartialSubtype = "PARTIAL"
+	EntryRedemptionPartialSubtypeFull                               EntryRedemptionPartialSubtype = "FULL"
+	EntryRedemptionPartialSubtypeMaturity                           EntryRedemptionPartialSubtype = "MATURITY"
+	EntryRedemptionPartialSubtypeTermination                        EntryRedemptionPartialSubtype = "TERMINATION"
+	EntryRedemptionPartialSubtypeRedemptionOfWarrants               EntryRedemptionPartialSubtype = "REDEMPTION_OF_WARRANTS"
+	EntryRedemptionPartialSubtypeInterimPayment                     EntryRedemptionPartialSubtype = "INTERIM_PAYMENT"
+	EntryRedemptionPartialSubtypeFinalPayment                       EntryRedemptionPartialSubtype = "FINAL_PAYMENT"
+	EntryRedemptionPartialSubtypeFullPrerefunding                   EntryRedemptionPartialSubtype = "FULL_PREREFUNDING"
+	EntryRedemptionPartialSubtypePartialPrerefunding                EntryRedemptionPartialSubtype = "PARTIAL_PREREFUNDING"
+	EntryRedemptionPartialSubtypePartialDefeasance                  EntryRedemptionPartialSubtype = "PARTIAL_DEFEASANCE"
+	EntryRedemptionPartialSubtypeSelfTender                         EntryRedemptionPartialSubtype = "SELF_TENDER"
+)
+
+func (e EntryRedemptionPartialSubtype) ToPointer() *EntryRedemptionPartialSubtype {
+	return &e
+}
+
 // RedemptionPartial - Used when securities are redeemed by the issuer for cash, in part, before their scheduled maturity date and details related to the redemption. The outstanding amount of securities will be proportionally reduced based on a specific percentage of holding
 type RedemptionPartial struct {
 	// Corresponds to whether the entry is incoming or outgoing
@@ -4645,6 +4916,8 @@ type RedemptionPartial struct {
 	PaymentDate *EntryRedemptionPartialPaymentDate `json:"payment_date,omitempty"`
 	// Corresponds to the position's trade quantity
 	Quantity *EntryRedemptionPartialQuantity `json:"quantity,omitempty"`
+	// Corresponds to the subtype of corporate action type
+	Subtype *EntryRedemptionPartialSubtype `json:"subtype,omitempty"`
 }
 
 func (o *RedemptionPartial) GetAction() *EntryRedemptionPartialAction {
@@ -4680,6 +4953,13 @@ func (o *RedemptionPartial) GetQuantity() *EntryRedemptionPartialQuantity {
 		return nil
 	}
 	return o.Quantity
+}
+
+func (o *RedemptionPartial) GetSubtype() *EntryRedemptionPartialSubtype {
+	if o == nil {
+		return nil
+	}
+	return o.Subtype
 }
 
 // EntryReverseStockSplitAction - Corresponds to whether the entry is incoming or outgoing
@@ -5421,6 +5701,10 @@ func (o *SettleDate) GetYear() *int {
 		return nil
 	}
 	return o.Year
+}
+
+// ShortPositionAdjustment - Used to record adjustments to the Short Memo location in the case of bookkeeping errors
+type ShortPositionAdjustment struct {
 }
 
 // EntrySide - Denotes whether the trade is a buy or sell
@@ -6245,6 +6529,7 @@ const (
 	TenderOfferTypeTenderOfferTypeUnspecified TenderOfferType = "TENDER_OFFER_TYPE_UNSPECIFIED"
 	TenderOfferTypeOddLotTender               TenderOfferType = "ODD_LOT_TENDER"
 	TenderOfferTypeDutchAuction               TenderOfferType = "DUTCH_AUCTION"
+	TenderOfferTypeSelfTender                 TenderOfferType = "SELF_TENDER"
 )
 
 func (e TenderOfferType) ToPointer() *TenderOfferType {
@@ -6627,6 +6912,162 @@ func (o *EntryTrade) GetYieldRecords() []YieldRecord {
 	return o.YieldRecords
 }
 
+// EntryContributionType - The reason for the contribution
+type EntryContributionType string
+
+const (
+	EntryContributionTypeContributionTypeUnspecified EntryContributionType = "CONTRIBUTION_TYPE_UNSPECIFIED"
+	EntryContributionTypeRegular                     EntryContributionType = "REGULAR"
+	EntryContributionTypeEmployee                    EntryContributionType = "EMPLOYEE"
+	EntryContributionTypeEmployer                    EntryContributionType = "EMPLOYER"
+	EntryContributionTypeRecharacterization          EntryContributionType = "RECHARACTERIZATION"
+	EntryContributionTypeRollover60Day               EntryContributionType = "ROLLOVER_60_DAY"
+	EntryContributionTypeRolloverDirect              EntryContributionType = "ROLLOVER_DIRECT"
+	EntryContributionTypeTransfer                    EntryContributionType = "TRANSFER"
+	EntryContributionTypeTrusteeFee                  EntryContributionType = "TRUSTEE_FEE"
+	EntryContributionTypeConversion                  EntryContributionType = "CONVERSION"
+	EntryContributionTypeRepayment                   EntryContributionType = "REPAYMENT"
+	EntryContributionTypeContributionNonReportable   EntryContributionType = "CONTRIBUTION_NON_REPORTABLE"
+)
+
+func (e EntryContributionType) ToPointer() *EntryContributionType {
+	return &e
+}
+
+// Contribution context when assets are moving into a retirement account
+type Contribution struct {
+	// The reason for the contribution
+	ContributionType *EntryContributionType `json:"contribution_type,omitempty"`
+	// Tax year the contribution should be applied to
+	ContributionYear *int `json:"contribution_year,omitempty"`
+	// Human readable account identifier for the account the assets were journaled from.
+	OriginatingAccountNumber *string `json:"originating_account_number,omitempty"`
+}
+
+func (o *Contribution) GetContributionType() *EntryContributionType {
+	if o == nil {
+		return nil
+	}
+	return o.ContributionType
+}
+
+func (o *Contribution) GetContributionYear() *int {
+	if o == nil {
+		return nil
+	}
+	return o.ContributionYear
+}
+
+func (o *Contribution) GetOriginatingAccountNumber() *string {
+	if o == nil {
+		return nil
+	}
+	return o.OriginatingAccountNumber
+}
+
+// EntryTransferDistributionType - The reason for the distribution
+type EntryTransferDistributionType string
+
+const (
+	EntryTransferDistributionTypeDistributionTypeUnspecified                EntryTransferDistributionType = "DISTRIBUTION_TYPE_UNSPECIFIED"
+	EntryTransferDistributionTypePremature                                  EntryTransferDistributionType = "PREMATURE"
+	EntryTransferDistributionTypeDisability                                 EntryTransferDistributionType = "DISABILITY"
+	EntryTransferDistributionTypeDeath                                      EntryTransferDistributionType = "DEATH"
+	EntryTransferDistributionTypeNormal                                     EntryTransferDistributionType = "NORMAL"
+	EntryTransferDistributionTypeSosepp                                     EntryTransferDistributionType = "SOSEPP"
+	EntryTransferDistributionTypeRolloverToQualifiedPlan                    EntryTransferDistributionType = "ROLLOVER_TO_QUALIFIED_PLAN"
+	EntryTransferDistributionTypeRolloverToIra                              EntryTransferDistributionType = "ROLLOVER_TO_IRA"
+	EntryTransferDistributionTypeDistTransfer                               EntryTransferDistributionType = "DIST_TRANSFER"
+	EntryTransferDistributionTypeExcessContributionRemovalBeforeTaxDeadline EntryTransferDistributionType = "EXCESS_CONTRIBUTION_REMOVAL_BEFORE_TAX_DEADLINE"
+	EntryTransferDistributionTypeExcessContributionRemovalAfterTaxDeadline  EntryTransferDistributionType = "EXCESS_CONTRIBUTION_REMOVAL_AFTER_TAX_DEADLINE"
+	EntryTransferDistributionTypeRecharacterizationPriorYear                EntryTransferDistributionType = "RECHARACTERIZATION_PRIOR_YEAR"
+	EntryTransferDistributionTypeRecharacterizationCurrentYear              EntryTransferDistributionType = "RECHARACTERIZATION_CURRENT_YEAR"
+	EntryTransferDistributionTypeDistConversion                             EntryTransferDistributionType = "DIST_CONVERSION"
+	EntryTransferDistributionTypeManagementFee                              EntryTransferDistributionType = "MANAGEMENT_FEE"
+	EntryTransferDistributionTypePrematureSimpleIraLessThan2Years           EntryTransferDistributionType = "PREMATURE_SIMPLE_IRA_LESS_THAN_2_YEARS"
+	EntryTransferDistributionTypeNormalRothIraGreaterThan5Years             EntryTransferDistributionType = "NORMAL_ROTH_IRA_GREATER_THAN_5_YEARS"
+	EntryTransferDistributionTypePlanLoan401K                               EntryTransferDistributionType = "PLAN_LOAN_401K"
+	EntryTransferDistributionTypeNetIncomeAttributable                      EntryTransferDistributionType = "NET_INCOME_ATTRIBUTABLE"
+	EntryTransferDistributionTypeRevocation                                 EntryTransferDistributionType = "REVOCATION"
+	EntryTransferDistributionTypeNonReportable                              EntryTransferDistributionType = "NON_REPORTABLE"
+	EntryTransferDistributionTypeQualifiedCharitableDistribution            EntryTransferDistributionType = "QUALIFIED_CHARITABLE_DISTRIBUTION"
+)
+
+func (e EntryTransferDistributionType) ToPointer() *EntryTransferDistributionType {
+	return &e
+}
+
+// EntryExcessRemoval - Additional years associated with a removal of excess distribution. Populated when distribution_type is EXCESS_CONTRIBUTION_REMOVAL_BEFORE_TAX_DEADLINE or NET_INCOME_ATTRIBUTABLE
+type EntryExcessRemoval struct {
+	// Tax year the excess contribution being removed was applied to
+	ContributionTaxYear *int `json:"contribution_tax_year,omitempty"`
+	// Calendar year the excess contribution was deposited, which may differ from contribution_tax_year
+	YearContributionDeposited *int `json:"year_contribution_deposited,omitempty"`
+}
+
+func (o *EntryExcessRemoval) GetContributionTaxYear() *int {
+	if o == nil {
+		return nil
+	}
+	return o.ContributionTaxYear
+}
+
+func (o *EntryExcessRemoval) GetYearContributionDeposited() *int {
+	if o == nil {
+		return nil
+	}
+	return o.YearContributionDeposited
+}
+
+// Distribution context when assets are moving out of a retirement account
+type Distribution struct {
+	// Human readable account identifier for the account the assets were journaled to.
+	DestinationAccountNumber *string `json:"destination_account_number,omitempty"`
+	// The reason for the distribution
+	DistributionType *EntryTransferDistributionType `json:"distribution_type,omitempty"`
+	// Tax year the distribution should be applied to
+	DistributionYear *int `json:"distribution_year,omitempty"`
+	// Additional years associated with a removal of excess distribution. Populated when distribution_type is EXCESS_CONTRIBUTION_REMOVAL_BEFORE_TAX_DEADLINE or NET_INCOME_ATTRIBUTABLE
+	ExcessRemoval *EntryExcessRemoval `json:"excess_removal,omitempty"`
+	// Indicates whether or not a distribution is a full liquidation of a tax-advantaged account
+	TotalDistribution *bool `json:"total_distribution,omitempty"`
+}
+
+func (o *Distribution) GetDestinationAccountNumber() *string {
+	if o == nil {
+		return nil
+	}
+	return o.DestinationAccountNumber
+}
+
+func (o *Distribution) GetDistributionType() *EntryTransferDistributionType {
+	if o == nil {
+		return nil
+	}
+	return o.DistributionType
+}
+
+func (o *Distribution) GetDistributionYear() *int {
+	if o == nil {
+		return nil
+	}
+	return o.DistributionYear
+}
+
+func (o *Distribution) GetExcessRemoval() *EntryExcessRemoval {
+	if o == nil {
+		return nil
+	}
+	return o.ExcessRemoval
+}
+
+func (o *Distribution) GetTotalDistribution() *bool {
+	if o == nil {
+		return nil
+	}
+	return o.TotalDistribution
+}
+
 // EntryTransferFairMarketValue - Total value of the securities being transferred. Used for sponsored transfers activity to ensure cost basis is accurately moved with the assets to the new account
 type EntryTransferFairMarketValue struct {
 	// The decimal value, as a string; Refer to [Google’s Decimal type protocol buffer](https://github.com/googleapis/googleapis/blob/40203ca1880849480bbff7b8715491060bbccdf1/google/type/decimal.proto#L33) for details
@@ -6686,6 +7127,8 @@ const (
 	EntryTransferTypeStockReward             EntryTransferType = "STOCK_REWARD"
 	EntryTransferTypeTokenizationTransfer    EntryTransferType = "TOKENIZATION_TRANSFER"
 	EntryTransferTypeEscheatment             EntryTransferType = "ESCHEATMENT"
+	EntryTransferTypeRetirementJournal       EntryTransferType = "RETIREMENT_JOURNAL"
+	EntryTransferTypePositionTransfer        EntryTransferType = "POSITION_TRANSFER"
 )
 
 func (e EntryTransferType) ToPointer() *EntryTransferType {
@@ -6698,10 +7141,18 @@ type EntryTransfer struct {
 	AdditionalInstructions *string `json:"additional_instructions,omitempty"`
 	// String field that can be populated with the broker dealer undergoing a clearing platform conversion. Used for activity description purposes
 	ClientBrokerage *string `json:"client_brokerage,omitempty"`
+	// Contribution context when assets are moving into a retirement account
+	Contribution *Contribution `json:"contribution,omitempty"`
+	// Account number that positions are being moved TO. Populated on the sending leg of the journal so the sender's activity can identify the destination account PII: on a third party transfer the counterparty belongs to another client -- omit, mask, or use a non-identifying name.
+	DestinationAccountNumber *string `json:"destination_account_number,omitempty"`
+	// Distribution context when assets are moving out of a retirement account
+	Distribution *Distribution `json:"distribution,omitempty"`
 	// Total value of the securities being transferred. Used for sponsored transfers activity to ensure cost basis is accurately moved with the assets to the new account
 	FairMarketValue *EntryTransferFairMarketValue `json:"fair_market_value,omitempty"`
 	// Date from which the asset was valued and used in the fair market value calculation
 	FairMarketValueDate *EntryFairMarketValueDate `json:"fair_market_value_date,omitempty"`
+	// Account number that positions are being moved FROM. Populated on the receiving leg of the journal so the recipient's activity can identify the source account PII: on a third party transfer the counterparty belongs to another client -- omit, mask, or use a non-identifying name.
+	OriginatingAccountNumber *string `json:"originating_account_number,omitempty"`
 	// Provides more detail on the type of transfer
 	TransferType *EntryTransferType `json:"transfer_type,omitempty"`
 }
@@ -6720,6 +7171,27 @@ func (o *EntryTransfer) GetClientBrokerage() *string {
 	return o.ClientBrokerage
 }
 
+func (o *EntryTransfer) GetContribution() *Contribution {
+	if o == nil {
+		return nil
+	}
+	return o.Contribution
+}
+
+func (o *EntryTransfer) GetDestinationAccountNumber() *string {
+	if o == nil {
+		return nil
+	}
+	return o.DestinationAccountNumber
+}
+
+func (o *EntryTransfer) GetDistribution() *Distribution {
+	if o == nil {
+		return nil
+	}
+	return o.Distribution
+}
+
 func (o *EntryTransfer) GetFairMarketValue() *EntryTransferFairMarketValue {
 	if o == nil {
 		return nil
@@ -6732,6 +7204,13 @@ func (o *EntryTransfer) GetFairMarketValueDate() *EntryFairMarketValueDate {
 		return nil
 	}
 	return o.FairMarketValueDate
+}
+
+func (o *EntryTransfer) GetOriginatingAccountNumber() *string {
+	if o == nil {
+		return nil
+	}
+	return o.OriginatingAccountNumber
 }
 
 func (o *EntryTransfer) GetTransferType() *EntryTransferType {
@@ -6970,6 +7449,28 @@ func (e EntryDistributionType) ToPointer() *EntryDistributionType {
 	return &e
 }
 
+// ExcessRemoval - Additional years associated with a removal of excess distribution. Populated when distribution_type is EXCESS_CONTRIBUTION_REMOVAL_BEFORE_TAX_DEADLINE or NET_INCOME_ATTRIBUTABLE
+type ExcessRemoval struct {
+	// Tax year the excess contribution being removed was applied to
+	ContributionTaxYear *int `json:"contribution_tax_year,omitempty"`
+	// Calendar year the excess contribution was deposited, which may differ from contribution_tax_year
+	YearContributionDeposited *int `json:"year_contribution_deposited,omitempty"`
+}
+
+func (o *ExcessRemoval) GetContributionTaxYear() *int {
+	if o == nil {
+		return nil
+	}
+	return o.ContributionTaxYear
+}
+
+func (o *ExcessRemoval) GetYearContributionDeposited() *int {
+	if o == nil {
+		return nil
+	}
+	return o.YearContributionDeposited
+}
+
 // RetirementType - Used for descriptive purposes only. Indicates the type of retirement account
 type RetirementType string
 
@@ -7001,6 +7502,7 @@ const (
 	EntryWithdrawalTypeIct                             EntryWithdrawalType = "ICT"
 	EntryWithdrawalTypeJournal                         EntryWithdrawalType = "JOURNAL"
 	EntryWithdrawalTypeExternalAch                     EntryWithdrawalType = "EXTERNAL_ACH"
+	EntryWithdrawalTypeHoldingsGroup                   EntryWithdrawalType = "HOLDINGS_GROUP"
 )
 
 func (e EntryWithdrawalType) ToPointer() *EntryWithdrawalType {
@@ -7021,6 +7523,8 @@ type Withdrawal struct {
 	DistributionType *EntryDistributionType `json:"distribution_type,omitempty"`
 	// tax year associated with the distribution
 	DistributionYear *int `json:"distribution_year,omitempty"`
+	// Additional years associated with a removal of excess distribution. Populated when distribution_type is EXCESS_CONTRIBUTION_REMOVAL_BEFORE_TAX_DEADLINE or NET_INCOME_ATTRIBUTABLE
+	ExcessRemoval *ExcessRemoval `json:"excess_removal,omitempty"`
 	// Unique tracking number provided to allow tracking a wire transfer from the initiating bank to the receiving bank
 	FedReferenceNumber *string `json:"fed_reference_number,omitempty"`
 	// If populated, provides information on the institution where the funds originated
@@ -7074,6 +7578,13 @@ func (o *Withdrawal) GetDistributionYear() *int {
 		return nil
 	}
 	return o.DistributionYear
+}
+
+func (o *Withdrawal) GetExcessRemoval() *ExcessRemoval {
+	if o == nil {
+		return nil
+	}
+	return o.ExcessRemoval
 }
 
 func (o *Withdrawal) GetFedReferenceNumber() *string {
@@ -7519,6 +8030,8 @@ type Entry struct {
 	InterestPayment *InterestPayment `json:"interest_payment,omitempty"`
 	// Used to record the dismantling of a business by an issuer, paying off debts in order of priority and distributing the remaining assets in cash and/or securities to the owners of the securities and details related to the liquidation
 	Liquidation *Liquidation `json:"liquidation,omitempty"`
+	// Used to record daily mark-to-market adjustments for short positions
+	MarkToMarket *MarkToMarket `json:"mark_to_market,omitempty"`
 	// Used to record he final repayment, usually in cash, by an issuer for the entire issue, or remaining outstanding securities of a specific security on a specified date and details related to the maturity
 	Maturity *Maturity `json:"maturity,omitempty"`
 	// Used to record the exchange of one company's security for another company's security, cash, or a combination of cash and securities and details related to the merger
@@ -7539,9 +8052,11 @@ type Entry struct {
 	PaymentInKind *PaymentInKind `json:"payment_in_kind,omitempty"`
 	// The monetary value paid for a given security in a trade Required, except for currency movements
 	Price *EntryPrice `json:"price,omitempty"`
+	// Used to record principal payments on fixed income pool factor securities
+	PrincipalPaydown *PrincipalPaydown `json:"principal_paydown,omitempty"`
 	// The date that the entry was booked on
 	ProcessDate *EntryProcessDate `json:"process_date,omitempty"`
-	// The quantity of shares bought, sold, or moved. For entries/ activities involving Fixed Income assets, quantity is expressed as par value Required for trades and memos, optional for movements.
+	// The quantity of shares bought, sold, or moved. For entries/ activities involving Fixed Income assets, quantity is expressed as par valueRequired for trades and memos, optional for movements.
 	Quantity *EntryQuantity `json:"quantity,omitempty"`
 	// Object containing metadata for receive events
 	Receive *Receive `json:"receive,omitempty"`
@@ -7563,6 +8078,8 @@ type Entry struct {
 	SaleOfRights *SaleOfRights `json:"sale_of_rights,omitempty"`
 	// The date a given entry/ activity will officially settle
 	SettleDate *SettleDate `json:"settle_date,omitempty"`
+	// Used to record adjustments to the Short Memo location in the case of bookkeeping errors
+	ShortPositionAdjustment *ShortPositionAdjustment `json:"short_position_adjustment,omitempty"`
 	// Denotes whether the trade is a buy or sell
 	Side *EntrySide `json:"side,omitempty"`
 	// Indicates whether the trade is opening a new position or closing an existing position Should be populated if possible for trades; the side modifier for the trade
@@ -7871,6 +8388,13 @@ func (o *Entry) GetLiquidation() *Liquidation {
 	return o.Liquidation
 }
 
+func (o *Entry) GetMarkToMarket() *MarkToMarket {
+	if o == nil {
+		return nil
+	}
+	return o.MarkToMarket
+}
+
 func (o *Entry) GetMaturity() *Maturity {
 	if o == nil {
 		return nil
@@ -7939,6 +8463,13 @@ func (o *Entry) GetPrice() *EntryPrice {
 		return nil
 	}
 	return o.Price
+}
+
+func (o *Entry) GetPrincipalPaydown() *PrincipalPaydown {
+	if o == nil {
+		return nil
+	}
+	return o.PrincipalPaydown
 }
 
 func (o *Entry) GetProcessDate() *EntryProcessDate {
@@ -8023,6 +8554,13 @@ func (o *Entry) GetSettleDate() *SettleDate {
 		return nil
 	}
 	return o.SettleDate
+}
+
+func (o *Entry) GetShortPositionAdjustment() *ShortPositionAdjustment {
+	if o == nil {
+		return nil
+	}
+	return o.ShortPositionAdjustment
 }
 
 func (o *Entry) GetSide() *EntrySide {

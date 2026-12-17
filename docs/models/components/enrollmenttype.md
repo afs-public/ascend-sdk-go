@@ -38,3 +38,4 @@ The enrollment type.
 | `EnrollmentTypeRegistrationFutures`                   | REGISTRATION_FUTURES                                  |
 | `EnrollmentTypeEventContractsKalshi`                  | EVENT_CONTRACTS_KALSHI                                |
 | `EnrollmentTypeRegistrationCustodialIraRoth`          | REGISTRATION_CUSTODIAL_IRA_ROTH                       |
+| `EnrollmentTypeRegistrationHoldingsGroup`             | REGISTRATION_HOLDINGS_GROUP                           |

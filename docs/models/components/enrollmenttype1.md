@@ -38,3 +38,4 @@ Describes the name of the enrollment; Expressed as an enum
 | `EnrollmentType1RegistrationFutures`                   | REGISTRATION_FUTURES                                   |
 | `EnrollmentType1EventContractsKalshi`                  | EVENT_CONTRACTS_KALSHI                                 |
 | `EnrollmentType1RegistrationCustodialIraRoth`          | REGISTRATION_CUSTODIAL_IRA_ROTH                        |
+| `EnrollmentType1RegistrationHoldingsGroup`             | REGISTRATION_HOLDINGS_GROUP                            |

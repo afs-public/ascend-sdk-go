@@ -288,7 +288,7 @@ func EnrollAccountIds(s *ascendsdk.SDK, ctx context.Context, accountId string) (
 
 	enrollAccountRequest := components.EnrollAccountRequestCreate{
 		Enrollment: components.EnrollmentCreate{
-			PrincipalApproverID: EnrollmentPrincipalApproverID,
+			PrincipalApproverID: &EnrollmentPrincipalApproverID,
 			Type:                enrollmentType,
 			IndividualEnrollmentMetadata: &components.IndividualEnrollmentMetadataCreate{
 				FdicCashSweep: &fdicCashSweep,

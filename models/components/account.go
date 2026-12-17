@@ -393,7 +393,7 @@ func (o *CustomerProfile) GetTotalNetWorthRangeUsd() *AccountTotalNetWorthRangeU
 	return o.TotalNetWorthRangeUsd
 }
 
-// InvestmentProfile - The account's goals and customer's financial profile; Used to assess customer fitness and is required by FINRA
+// InvestmentProfile - The account's goals and customer's financial profile, used to assess customer fitness and is required by FINRA. Only populated when this information was provided to Apex; if you are the BD, you hold this data yourself and it will not appear here.
 type InvestmentProfile struct {
 	// Account goals.
 	AccountGoals *AccountGoals `json:"account_goals,omitempty"`
@@ -469,6 +469,7 @@ const (
 	RegistrationTypeCustodialRegistration                     RegistrationType = "CUSTODIAL_REGISTRATION"
 	RegistrationTypeFuturesRegistration                       RegistrationType = "FUTURES_REGISTRATION"
 	RegistrationTypeCustodialRothIraRegistration              RegistrationType = "CUSTODIAL_ROTH_IRA_REGISTRATION"
+	RegistrationTypeHoldingsGroupRegistration                 RegistrationType = "HOLDINGS_GROUP_REGISTRATION"
 )
 
 func (e RegistrationType) ToPointer() *RegistrationType {
@@ -490,6 +491,117 @@ const (
 
 func (e ReserveClass) ToPointer() *ReserveClass {
 	return &e
+}
+
+// ReturnedMailFirstDate - First destruction date of the open returned-mail episode. Moves earlier only; absent when returned_mail_boolean is false. The escheatment and Lost Security Search trigger date.
+type ReturnedMailFirstDate struct {
+	// Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant.
+	Day *int `json:"day,omitempty"`
+	// Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day.
+	Month *int `json:"month,omitempty"`
+	// Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year.
+	Year *int `json:"year,omitempty"`
+}
+
+func (o *ReturnedMailFirstDate) GetDay() *int {
+	if o == nil {
+		return nil
+	}
+	return o.Day
+}
+
+func (o *ReturnedMailFirstDate) GetMonth() *int {
+	if o == nil {
+		return nil
+	}
+	return o.Month
+}
+
+func (o *ReturnedMailFirstDate) GetYear() *int {
+	if o == nil {
+		return nil
+	}
+	return o.Year
+}
+
+// ReturnedMailLastDate - Most recent destruction date of the open returned-mail episode; absent when returned_mail_boolean is false.
+type ReturnedMailLastDate struct {
+	// Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant.
+	Day *int `json:"day,omitempty"`
+	// Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day.
+	Month *int `json:"month,omitempty"`
+	// Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year.
+	Year *int `json:"year,omitempty"`
+}
+
+func (o *ReturnedMailLastDate) GetDay() *int {
+	if o == nil {
+		return nil
+	}
+	return o.Day
+}
+
+func (o *ReturnedMailLastDate) GetMonth() *int {
+	if o == nil {
+		return nil
+	}
+	return o.Month
+}
+
+func (o *ReturnedMailLastDate) GetYear() *int {
+	if o == nil {
+		return nil
+	}
+	return o.Year
+}
+
+// ReturnedMail - Returned-mail state of the account. Never carried on the account changed webhook.
+type ReturnedMail struct {
+	// Whether the account currently has returned mail: at least one undeliverable mail piece counted since the last reset.
+	ReturnedMailBoolean *bool `json:"returned_mail_boolean,omitempty"`
+	// First destruction date of the open returned-mail episode. Moves earlier only; absent when returned_mail_boolean is false. The escheatment and Lost Security Search trigger date.
+	ReturnedMailFirstDate *ReturnedMailFirstDate `json:"returned_mail_first_date,omitempty"`
+	// Most recent destruction date of the open returned-mail episode; absent when returned_mail_boolean is false.
+	ReturnedMailLastDate *ReturnedMailLastDate `json:"returned_mail_last_date,omitempty"`
+	// Whether an active RETURNED_MAIL_BY_CUSTODIAN restriction exists. Applied at three counted bounces within a trailing 12 months; lifted only by a returned-mail reset.
+	ReturnedMailRestrictedBoolean *bool `json:"returned_mail_restricted_boolean,omitempty"`
+	// Counted bounces in the open returned-mail episode. Increments per counted bounce and never decreases without a reset; 0 when returned_mail_boolean is false.
+	ReturnedMailStrikeCount *int `json:"returned_mail_strike_count,omitempty"`
+}
+
+func (o *ReturnedMail) GetReturnedMailBoolean() *bool {
+	if o == nil {
+		return nil
+	}
+	return o.ReturnedMailBoolean
+}
+
+func (o *ReturnedMail) GetReturnedMailFirstDate() *ReturnedMailFirstDate {
+	if o == nil {
+		return nil
+	}
+	return o.ReturnedMailFirstDate
+}
+
+func (o *ReturnedMail) GetReturnedMailLastDate() *ReturnedMailLastDate {
+	if o == nil {
+		return nil
+	}
+	return o.ReturnedMailLastDate
+}
+
+func (o *ReturnedMail) GetReturnedMailRestrictedBoolean() *bool {
+	if o == nil {
+		return nil
+	}
+	return o.ReturnedMailRestrictedBoolean
+}
+
+func (o *ReturnedMail) GetReturnedMailStrikeCount() *int {
+	if o == nil {
+		return nil
+	}
+	return o.ReturnedMailStrikeCount
 }
 
 // AccountState - Indicates if the account is `OPEN`, `PENDING`, or `CLOSED`
@@ -555,8 +667,12 @@ type Account struct {
 	// An Account Group is a way of segmenting accounts within a Correspondent; It is up to the client to define what these groups are and AFS Operations is responsible for configuring them; If the client requests additional groups/codes, they can be added; Examples of Account Groups could hypothetically include HNW (High Net Worth), GOLD (Gold Status Customer), and NWC (Northwest Branch Customer)
 	AccountGroupID *string `json:"account_group_id,omitempty"`
 	// A globally unique identifier referencing a single account; This is the main identifier for an account used for machine-to-machine interactions
+	//
+	//  Format: a 26-character ULID (uppercase Crockford base32).
 	AccountID *string `json:"account_id,omitempty"`
-	// A "unique" identifier referencing this single account This should be the human readable identifier for the account used for display
+	// The human-readable identifier for the account, unique across Apex. Use it for display and support interactions; account_id is the stable key to use in API calls.
+	//
+	//  Format: uppercase letters A-Z and digits 0-9; 7 characters for accounts opened on Ascend, 8 characters for accounts migrated from Apex Classic (which retain their Classic account number). Validate with ^[A-Z0-9]{7,8}$.
 	AccountNumber *string `json:"account_number,omitempty"`
 	// The list of restrictions currently impacting a given account; Restrictions suspend one or more entitlements dependent on their mapping
 	ActiveRestrictions []string `json:"active_restrictions,omitempty"`
@@ -594,7 +710,7 @@ type Account struct {
 	Identifiers []Identifier `json:"identifiers,omitempty"`
 	// A list of natural persons indicated to receive selected account documents such as account statements
 	InterestedParties []InterestedParty `json:"interested_parties,omitempty"`
-	// The account's goals and customer's financial profile; Used to assess customer fitness and is required by FINRA
+	// The account's goals and customer's financial profile, used to assess customer fitness and is required by FINRA. Only populated when this information was provided to Apex; if you are the BD, you hold this data yourself and it will not appear here.
 	InvestmentProfile *InvestmentProfile `json:"investment_profile,omitempty"`
 	// A boolean to indicate if an account is managed. By default, this is set to `false`.
 	Managed *bool `json:"managed,omitempty"`
@@ -620,6 +736,10 @@ type Account struct {
 	RegistrationType *RegistrationType `json:"registration_type,omitempty"`
 	// The Reserve Class associated with the account
 	ReserveClass *ReserveClass `json:"reserve_class,omitempty"`
+	// Returned-mail state of the account. Never carried on the account changed webhook.
+	ReturnedMail *ReturnedMail `json:"returned_mail,omitempty"`
+	// Describes the origins of funds deposited into this account for KYC purposes; Each entry names one source category with an optional elaboration; Foreign and enhanced-due-diligence enrollments also capture this as free text on their enrollment metadata
+	SourcesOfFunds []FinancialSource `json:"sources_of_funds,omitempty"`
 	// Indicates if the account is `OPEN`, `PENDING`, or `CLOSED`
 	State *AccountState `json:"state,omitempty"`
 	// Tax-related attributes for the account; A tax profile with taxpayer attributes is located on the `legal_natural_person` or `legal_entity` objects elsewhere on the account record
@@ -872,6 +992,20 @@ func (o *Account) GetReserveClass() *ReserveClass {
 		return nil
 	}
 	return o.ReserveClass
+}
+
+func (o *Account) GetReturnedMail() *ReturnedMail {
+	if o == nil {
+		return nil
+	}
+	return o.ReturnedMail
+}
+
+func (o *Account) GetSourcesOfFunds() []FinancialSource {
+	if o == nil {
+		return nil
+	}
+	return o.SourcesOfFunds
 }
 
 func (o *Account) GetState() *AccountState {

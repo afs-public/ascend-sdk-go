@@ -13,3 +13,5 @@ The type of treasury
 | `FixedIncomeSubtypeBill`                          | BILL                                              |
 | `FixedIncomeSubtypeNote`                          | NOTE                                              |
 | `FixedIncomeSubtypeTips`                          | TIPS                                              |
+| `FixedIncomeSubtypeGeneralObligation`             | GENERAL_OBLIGATION                                |
+| `FixedIncomeSubtypeRevenue`                       | REVENUE                                           |

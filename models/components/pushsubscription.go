@@ -2,6 +2,11 @@
 
 package components
 
+import (
+	"github.com/afs-public/ascend-sdk-go/internal/utils"
+	"time"
+)
+
 // HTTPCallback - The information about an HTTP target callback
 type HTTPCallback struct {
 	// The maximum amount of time, in seconds, the service will wait for an acknowledgement of a delivery; If a value of 0 or no value is specified, the timeout will default to 10 seconds
@@ -47,6 +52,8 @@ type PushSubscription struct {
 	ClientID *string `json:"client_id,omitempty"`
 	// The id of the correspondent to receive events for; The subscription will receive events related to the specified correspondent and any of its accounts; This can only be set at creation time and is mutually exclusive with client_id and account_group_id
 	CorrespondentID *string `json:"correspondent_id,omitempty"`
+	// The time at which the subscription was created
+	CreateTime *time.Time `json:"create_time,omitempty"`
 	// The user-defined name for the subscription
 	DisplayName *string `json:"display_name,omitempty"`
 	// Filter for event types; ["\*"] matches all values; Suffix wildcards using "\*" (e.g. ["account.\*"]) are supported
@@ -61,6 +68,17 @@ type PushSubscription struct {
 	State *State `json:"state,omitempty"`
 	// The unique identifier for the subscription
 	SubscriptionID *string `json:"subscription_id,omitempty"`
+}
+
+func (p PushSubscription) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PushSubscription) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (o *PushSubscription) GetAccountGroupID() *string {
@@ -82,6 +100,13 @@ func (o *PushSubscription) GetCorrespondentID() *string {
 		return nil
 	}
 	return o.CorrespondentID
+}
+
+func (o *PushSubscription) GetCreateTime() *time.Time {
+	if o == nil {
+		return nil
+	}
+	return o.CreateTime
 }
 
 func (o *PushSubscription) GetDisplayName() *string {

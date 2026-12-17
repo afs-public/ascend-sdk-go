@@ -48,7 +48,6 @@ func main() {
 
     res, err := s.EnrollmentsAndAgreements.EnrollAccount(ctx, "01HC3MAQ4DR9QN1V8MJ4CN1HMK", components.EnrollAccountRequestCreate{
         Enrollment: components.EnrollmentCreate{
-            PrincipalApproverID: "02HB7N66WW02WL3B6B9W29K0HW",
             Type: components.EnrollmentCreateTypeRegistrationIndividual,
         },
     })

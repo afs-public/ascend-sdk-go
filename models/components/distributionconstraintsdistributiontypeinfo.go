@@ -2,6 +2,37 @@
 
 package components
 
+// DistributionConstraintsDistributionTypeInfoPreviousYearDeadline - The deadline for a previous year distribution of this type, when one applies. When set, a previous year distribution of this type is only allowed on or before this deadline. Unset when this type has no previous year deadline restriction; an unset value does not imply a previous year distribution is disallowed.
+type DistributionConstraintsDistributionTypeInfoPreviousYearDeadline struct {
+	// Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant.
+	Day *int `json:"day,omitempty"`
+	// Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day.
+	Month *int `json:"month,omitempty"`
+	// Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year.
+	Year *int `json:"year,omitempty"`
+}
+
+func (o *DistributionConstraintsDistributionTypeInfoPreviousYearDeadline) GetDay() *int {
+	if o == nil {
+		return nil
+	}
+	return o.Day
+}
+
+func (o *DistributionConstraintsDistributionTypeInfoPreviousYearDeadline) GetMonth() *int {
+	if o == nil {
+		return nil
+	}
+	return o.Month
+}
+
+func (o *DistributionConstraintsDistributionTypeInfoPreviousYearDeadline) GetYear() *int {
+	if o == nil {
+		return nil
+	}
+	return o.Year
+}
+
 // DistributionConstraintsDistributionTypeInfoType - Retirement distribution type
 type DistributionConstraintsDistributionTypeInfoType string
 
@@ -38,6 +69,8 @@ func (e DistributionConstraintsDistributionTypeInfoType) ToPointer() *Distributi
 type DistributionConstraintsDistributionTypeInfo struct {
 	// Whether federal withholding is enabled
 	FederalWithholdingEnabled *bool `json:"federal_withholding_enabled,omitempty"`
+	// The deadline for a previous year distribution of this type, when one applies. When set, a previous year distribution of this type is only allowed on or before this deadline. Unset when this type has no previous year deadline restriction; an unset value does not imply a previous year distribution is disallowed.
+	PreviousYearDeadline *DistributionConstraintsDistributionTypeInfoPreviousYearDeadline `json:"previous_year_deadline,omitempty"`
 	// Whether state withholding is enabled
 	StateWithholdingEnabled *bool `json:"state_withholding_enabled,omitempty"`
 	// Retirement distribution type
@@ -49,6 +82,13 @@ func (o *DistributionConstraintsDistributionTypeInfo) GetFederalWithholdingEnabl
 		return nil
 	}
 	return o.FederalWithholdingEnabled
+}
+
+func (o *DistributionConstraintsDistributionTypeInfo) GetPreviousYearDeadline() *DistributionConstraintsDistributionTypeInfoPreviousYearDeadline {
+	if o == nil {
+		return nil
+	}
+	return o.PreviousYearDeadline
 }
 
 func (o *DistributionConstraintsDistributionTypeInfo) GetStateWithholdingEnabled() *bool {

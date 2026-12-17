@@ -10,6 +10,7 @@
 * [GetOrder](#getorder) - Get Order
 * [CancelOrder](#cancelorder) - Cancel Order
 * [SetExtraReportingData](#setextrareportingdata) - Set Extra Reporting Data
+* [ReportRejectedOrder](#reportrejectedorder) - Report Rejected Order
 * [ListCorrespondentOrders](#listcorrespondentorders) - List Correspondent Orders
 
 ## CreateOrder
@@ -350,6 +351,85 @@ func main() {
 | Error Type         | Status Code        | Content Type       |
 | ------------------ | ------------------ | ------------------ |
 | sdkerrors.Status   | 400, 401, 403, 404 | application/json   |
+| sdkerrors.Status   | 500, 503           | application/json   |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
+## ReportRejectedOrder
+
+Reports an order that was rejected before an Apex order ID was assigned, so Apex can file a CAT report on the correspondent's behalf.
+
+ Use this when no Apex order ID exists — either because the order never reached Apex (e.g., connectivity failure) or because Apex rejected it synchronously at the API layer. If the order exists in Apex's system (any status), use SetExtraReportingData instead.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="OrderService_ReportRejectedOrder" method="post" path="/trading/v1/accounts/{account_id}/orders:reportRejected" -->
+```go
+package main
+
+import(
+	"context"
+	ascendsdkgo "github.com/afs-public/ascend-sdk-go"
+	"github.com/afs-public/ascend-sdk-go/models/components"
+	"github.com/afs-public/ascend-sdk-go/types"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := ascendsdkgo.New(
+        ascendsdkgo.WithSecurity(components.Security{
+            APIKey: ascendsdkgo.String("ABCDEFGHIJ0123456789abcdefghij0123456789"),
+            ServiceAccountCreds: &components.ServiceAccountCreds{
+                PrivateKey: "-----BEGIN PRIVATE KEY--{OMITTED FOR BREVITY}",
+                Name: "FinFirm",
+                Organization: "correspondents/00000000-0000-0000-0000-000000000000",
+                Type: "serviceAccount",
+            },
+        }),
+    )
+
+    res, err := s.Orders.ReportRejectedOrder(ctx, "01HBRQ5BW6ZAY4BNWP4GWRD80X", components.ReportRejectedOrderRequestCreate{
+        CancelConfirmedTime: types.MustNewTimeFromString("2025-12-13T15:28:17.262732Z"),
+        Order: components.OrderCreate{
+            AssetType: components.AssetTypeEquity,
+            ClientOrderID: "a6d5258b-6b23-478a-8145-98e79d60427a",
+            Identifier: "SBUX",
+            IdentifierType: components.OrderCreateIdentifierTypeSymbol,
+            OrderType: components.OrderTypeMarket,
+            Side: components.SideBuy,
+            TimeInForce: components.TimeInForceDay,
+        },
+        Parent: "accounts/01HBRQ5BW6ZAY4BNWP4GWRD80X",
+        RejectInitiator: components.RejectInitiatorFirm,
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.ReportRejectedOrderResponse != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                  | Type                                                                                                       | Required                                                                                                   | Description                                                                                                | Example                                                                                                    |
+| ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                      | [context.Context](https://pkg.go.dev/context#Context)                                                      | :heavy_check_mark:                                                                                         | The context to use for the request.                                                                        |                                                                                                            |
+| `accountID`                                                                                                | *string*                                                                                                   | :heavy_check_mark:                                                                                         | The account id.                                                                                            | 01HBRQ5BW6ZAY4BNWP4GWRD80X                                                                                 |
+| `reportRejectedOrderRequestCreate`                                                                         | [components.ReportRejectedOrderRequestCreate](../../models/components/reportrejectedorderrequestcreate.md) | :heavy_check_mark:                                                                                         | N/A                                                                                                        |                                                                                                            |
+| `opts`                                                                                                     | [][operations.Option](../../models/operations/option.md)                                                   | :heavy_minus_sign:                                                                                         | The options for this request.                                                                              |                                                                                                            |
+
+### Response
+
+**[*operations.OrderServiceReportRejectedOrderResponse](../../models/operations/orderservicereportrejectedorderresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.Status   | 400, 401, 403, 409 | application/json   |
 | sdkerrors.Status   | 500, 503           | application/json   |
 | sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
 

@@ -490,6 +490,8 @@ const (
 	FixedIncomeSubtypeBill                          FixedIncomeSubtype = "BILL"
 	FixedIncomeSubtypeNote                          FixedIncomeSubtype = "NOTE"
 	FixedIncomeSubtypeTips                          FixedIncomeSubtype = "TIPS"
+	FixedIncomeSubtypeGeneralObligation             FixedIncomeSubtype = "GENERAL_OBLIGATION"
+	FixedIncomeSubtypeRevenue                       FixedIncomeSubtype = "REVENUE"
 )
 
 func (e FixedIncomeSubtype) ToPointer() *FixedIncomeSubtype {
@@ -652,6 +654,19 @@ func (o *NextCallDate) GetYear() *int {
 	return o.Year
 }
 
+// NextCallPrice - The price at which a callable bond can be redeemed on the next call date, as a percent of par (e.g. 102.5, never 1.025). Null if not callable.
+type NextCallPrice struct {
+	// The decimal value, as a string; Refer to [Google’s Decimal type protocol buffer](https://github.com/googleapis/googleapis/blob/40203ca1880849480bbff7b8715491060bbccdf1/google/type/decimal.proto#L33) for details
+	Value *string `json:"value,omitempty"`
+}
+
+func (o *NextCallPrice) GetValue() *string {
+	if o == nil {
+		return nil
+	}
+	return o.Value
+}
+
 // NextCouponDate - Date of next coupon payment
 type NextCouponDate struct {
 	// Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant.
@@ -677,6 +692,37 @@ func (o *NextCouponDate) GetMonth() *int {
 }
 
 func (o *NextCouponDate) GetYear() *int {
+	if o == nil {
+		return nil
+	}
+	return o.Year
+}
+
+// OriginalMaturityDate - The original stated maturity date for a pre-refunded bond whose maturity_date holds the redemption date instead. Never overwrites maturity_date.
+type OriginalMaturityDate struct {
+	// Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant.
+	Day *int `json:"day,omitempty"`
+	// Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day.
+	Month *int `json:"month,omitempty"`
+	// Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year.
+	Year *int `json:"year,omitempty"`
+}
+
+func (o *OriginalMaturityDate) GetDay() *int {
+	if o == nil {
+		return nil
+	}
+	return o.Day
+}
+
+func (o *OriginalMaturityDate) GetMonth() *int {
+	if o == nil {
+		return nil
+	}
+	return o.Month
+}
+
+func (o *OriginalMaturityDate) GetYear() *int {
 	if o == nil {
 		return nil
 	}
@@ -782,6 +828,10 @@ func (o *SpRatingDate) GetYear() *int {
 
 // FixedIncome specific asset details
 type FixedIncome struct {
+	// Whether the bond's interest income is subject to the Alternative Minimum Tax (AMT).
+	AmtApplicable *bool `json:"amt_applicable,omitempty"`
+	// Whether the bond is bank qualified. A bank qualified bond is a type of municipal bond that meets certain criteria allowing banks to deduct the interest costs of carrying the bond.
+	BankQualified *bool `json:"bank_qualified,omitempty"`
 	// The type of call
 	CallType *CallType `json:"call_type,omitempty"`
 	// Boolean that indicates whether an issuer may redeem the security before its maturity date
@@ -798,6 +848,8 @@ type FixedIncome struct {
 	//
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 	Duration *Duration `json:"duration,omitempty"`
+	// Whether the bond is a eurobond: a debt security issued in a currency other than that of the country or market in which it is issued, and cleared via Euroclear. May only be true when fixed_income_type is CORPORATE or CD.
+	Eurobond *bool `json:"eurobond,omitempty"`
 	// date of first coupon
 	FirstCouponDate *FirstCouponDate `json:"first_coupon_date,omitempty"`
 	// The status of the fixed income
@@ -818,22 +870,50 @@ type FixedIncome struct {
 	LastCouponDate *LastCouponDate `json:"last_coupon_date,omitempty"`
 	// The date the fixed income security matures
 	MaturityDate *MaturityDate `json:"maturity_date,omitempty"`
+	// Highest administrative subdivision (e.g. US state) of the issuing municipality, formatted as a two-letter USPS state abbreviation. Only specified for municipal bonds.
+	MunicipalAdministrativeArea *string `json:"municipal_administrative_area,omitempty"`
+	// Whether a municipal bond is subject to US federal taxes. Only specified for municipal bonds.
+	MunicipalTaxableFederal *bool `json:"municipal_taxable_federal,omitempty"`
 	// The date of the next call
 	NextCallDate *NextCallDate `json:"next_call_date,omitempty"`
+	// The price at which a callable bond can be redeemed on the next call date, as a percent of par (e.g. 102.5, never 1.025). Null if not callable.
+	NextCallPrice *NextCallPrice `json:"next_call_price,omitempty"`
 	// Date of next coupon payment
 	NextCouponDate *NextCouponDate `json:"next_coupon_date,omitempty"`
+	// The original stated maturity date for a pre-refunded bond whose maturity_date holds the redemption date instead. Never overwrites maturity_date.
+	OriginalMaturityDate *OriginalMaturityDate `json:"original_maturity_date,omitempty"`
 	// The amount the issuer agrees to pay the investor upon maturity
 	ParValue *ParValue `json:"par_value,omitempty"`
 	// Indicates whether the bond is perpetual
 	Perpetual *bool `json:"perpetual,omitempty"`
+	// Whether the bond is pre-refunded/escrowed to maturity. If true, maturity_date holds the redemption date, not the original stated maturity (see original_maturity_date).
+	PreRefunded *bool `json:"pre_refunded,omitempty"`
 	// The price at which fixed income security was issued as a percentage of par value in %
 	PriceAtIssuance *PriceAtIssuance `json:"price_at_issuance,omitempty"`
 	// Standard & Poor's (S&P) rating of the creditworthiness of borrowers. Correspondents must be configured to view this field.
 	SpRating *SpRating `json:"sp_rating,omitempty"`
 	// The date of Standard & Poor's (S&P) rating of the creditworthiness of borrowers. Correspondents must be configured to view this field.
 	SpRatingDate *SpRatingDate `json:"sp_rating_date,omitempty"`
+	// Whether the bond is a structured note: a debt security whose return is derived from an underlying asset, index, or embedded derivative rather than a conventional fixed coupon.
+	StructuredNote *bool `json:"structured_note,omitempty"`
 	// The symbol for the issuer’s equity
 	UnderlyingSymbol *string `json:"underlying_symbol,omitempty"`
+	// How the issuer will use the bond's proceeds.
+	UseOfProceeds *string `json:"use_of_proceeds,omitempty"`
+}
+
+func (o *FixedIncome) GetAmtApplicable() *bool {
+	if o == nil {
+		return nil
+	}
+	return o.AmtApplicable
+}
+
+func (o *FixedIncome) GetBankQualified() *bool {
+	if o == nil {
+		return nil
+	}
+	return o.BankQualified
 }
 
 func (o *FixedIncome) GetCallType() *CallType {
@@ -883,6 +963,13 @@ func (o *FixedIncome) GetDuration() *Duration {
 		return nil
 	}
 	return o.Duration
+}
+
+func (o *FixedIncome) GetEurobond() *bool {
+	if o == nil {
+		return nil
+	}
+	return o.Eurobond
 }
 
 func (o *FixedIncome) GetFirstCouponDate() *FirstCouponDate {
@@ -955,6 +1042,20 @@ func (o *FixedIncome) GetMaturityDate() *MaturityDate {
 	return o.MaturityDate
 }
 
+func (o *FixedIncome) GetMunicipalAdministrativeArea() *string {
+	if o == nil {
+		return nil
+	}
+	return o.MunicipalAdministrativeArea
+}
+
+func (o *FixedIncome) GetMunicipalTaxableFederal() *bool {
+	if o == nil {
+		return nil
+	}
+	return o.MunicipalTaxableFederal
+}
+
 func (o *FixedIncome) GetNextCallDate() *NextCallDate {
 	if o == nil {
 		return nil
@@ -962,11 +1063,25 @@ func (o *FixedIncome) GetNextCallDate() *NextCallDate {
 	return o.NextCallDate
 }
 
+func (o *FixedIncome) GetNextCallPrice() *NextCallPrice {
+	if o == nil {
+		return nil
+	}
+	return o.NextCallPrice
+}
+
 func (o *FixedIncome) GetNextCouponDate() *NextCouponDate {
 	if o == nil {
 		return nil
 	}
 	return o.NextCouponDate
+}
+
+func (o *FixedIncome) GetOriginalMaturityDate() *OriginalMaturityDate {
+	if o == nil {
+		return nil
+	}
+	return o.OriginalMaturityDate
 }
 
 func (o *FixedIncome) GetParValue() *ParValue {
@@ -981,6 +1096,13 @@ func (o *FixedIncome) GetPerpetual() *bool {
 		return nil
 	}
 	return o.Perpetual
+}
+
+func (o *FixedIncome) GetPreRefunded() *bool {
+	if o == nil {
+		return nil
+	}
+	return o.PreRefunded
 }
 
 func (o *FixedIncome) GetPriceAtIssuance() *PriceAtIssuance {
@@ -1004,11 +1126,25 @@ func (o *FixedIncome) GetSpRatingDate() *SpRatingDate {
 	return o.SpRatingDate
 }
 
+func (o *FixedIncome) GetStructuredNote() *bool {
+	if o == nil {
+		return nil
+	}
+	return o.StructuredNote
+}
+
 func (o *FixedIncome) GetUnderlyingSymbol() *string {
 	if o == nil {
 		return nil
 	}
 	return o.UnderlyingSymbol
+}
+
+func (o *FixedIncome) GetUseOfProceeds() *string {
+	if o == nil {
+		return nil
+	}
+	return o.UseOfProceeds
 }
 
 // Index specific asset details
@@ -1159,6 +1295,7 @@ const (
 	PennyPilotIndicatorPennyPilotIndicatorUnspecified PennyPilotIndicator = "PENNY_PILOT_INDICATOR_UNSPECIFIED"
 	PennyPilotIndicatorPennyPilot                     PennyPilotIndicator = "PENNY_PILOT"
 	PennyPilotIndicatorNonPennyPilot                  PennyPilotIndicator = "NON_PENNY_PILOT"
+	PennyPilotIndicatorPennyAllPrices                 PennyPilotIndicator = "PENNY_ALL_PRICES"
 )
 
 func (e PennyPilotIndicator) ToPointer() *PennyPilotIndicator {

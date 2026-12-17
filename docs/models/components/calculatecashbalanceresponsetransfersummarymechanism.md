@@ -20,3 +20,4 @@ The mechanism of the transfer.
 | `CalculateCashBalanceResponseTransferSummaryMechanismTpj`                  | TPJ                                                                        |
 | `CalculateCashBalanceResponseTransferSummaryMechanismWire`                 | WIRE                                                                       |
 | `CalculateCashBalanceResponseTransferSummaryMechanismExternalAch`          | EXTERNAL_ACH                                                               |
+| `CalculateCashBalanceResponseTransferSummaryMechanismHoldingsGroup`        | HOLDINGS_GROUP                                                             |

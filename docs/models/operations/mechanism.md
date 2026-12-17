@@ -20,3 +20,4 @@ The withdraw mechanism to calculate the balance for. The mechanism determines wh
 | `MechanismTpj`                  | TPJ                             |
 | `MechanismWire`                 | WIRE                            |
 | `MechanismExternalAch`          | EXTERNAL_ACH                    |
+| `MechanismHoldingsGroup`        | HOLDINGS_GROUP                  |

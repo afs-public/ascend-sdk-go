@@ -18,6 +18,7 @@ type SubscriberListPushSubscriptionDeliveriesRequest struct {
 	//  `last_response`
 	//  `last_send_time`
 	//  `duration`
+	//  *If `event_publish_time` is not specified, a default will be set for the current day at midnight US Central Time.
 	Filter *string `queryParam:"style=form,explode=true,name=filter"`
 	// The number of entries to return in a single page; Default = 100; Maximum = 1000
 	PageSize *int `queryParam:"style=form,explode=true,name=page_size"`

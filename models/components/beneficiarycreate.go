@@ -64,6 +64,8 @@ type BeneficiaryCreate struct {
 	EntityType *BeneficiaryCreateEntityType `json:"entity_type,omitempty"`
 	// Family name of a natural person; Required if the beneficiary is a natural person.
 	FamilyName *string `json:"family_name,omitempty"`
+	// Foreign identification
+	ForeignIdentification *ForeignIdentificationCreate `json:"foreign_identification,omitempty"`
 	// The given name of a natural person; Conventionally known as 'first name' in most English-speaking countries.Required if the beneficiary is a natural person.
 	GivenName *string `json:"given_name,omitempty"`
 	// Represents a postal address, e.g. for postal delivery or payments addresses. Given a postal address, a postal service can deliver items to a premise, P.O. Box or similar. It is not intended to model geographical locations (roads, towns, mountains).
@@ -141,6 +143,13 @@ func (o *BeneficiaryCreate) GetFamilyName() *string {
 		return nil
 	}
 	return o.FamilyName
+}
+
+func (o *BeneficiaryCreate) GetForeignIdentification() *ForeignIdentificationCreate {
+	if o == nil {
+		return nil
+	}
+	return o.ForeignIdentification
 }
 
 func (o *BeneficiaryCreate) GetGivenName() *string {

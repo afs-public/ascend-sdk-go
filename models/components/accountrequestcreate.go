@@ -53,6 +53,8 @@ type AccountRequestCreate struct {
 	Parties []PartyRequestCreate `json:"parties"`
 	// The primary registered representative for the account
 	PrimaryRegisteredRepID *string `json:"primary_registered_rep_id,omitempty"`
+	// Describes the origins of funds deposited into this account for KYC purposes; Each entry names one source category with an optional elaboration; Foreign and enhanced-due-diligence enrollments also capture this as free text on their enrollment metadata
+	SourcesOfFunds []FinancialSourceCreate `json:"sources_of_funds,omitempty"`
 	// The account tax profile.
 	TaxProfile *AccountTaxProfileCreate `json:"tax_profile,omitempty"`
 	// A list of persons designated to verify the well being of the account holder.
@@ -157,6 +159,13 @@ func (o *AccountRequestCreate) GetPrimaryRegisteredRepID() *string {
 		return nil
 	}
 	return o.PrimaryRegisteredRepID
+}
+
+func (o *AccountRequestCreate) GetSourcesOfFunds() []FinancialSourceCreate {
+	if o == nil {
+		return nil
+	}
+	return o.SourcesOfFunds
 }
 
 func (o *AccountRequestCreate) GetTaxProfile() *AccountTaxProfileCreate {

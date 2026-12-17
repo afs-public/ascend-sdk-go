@@ -42,3 +42,7 @@ Corresponds to the subtype of corporaction type
 | `EntrySubtypeRedemptionOfWarrants`               | REDEMPTION_OF_WARRANTS                           |
 | `EntrySubtypeInterimPayment`                     | INTERIM_PAYMENT                                  |
 | `EntrySubtypeFinalPayment`                       | FINAL_PAYMENT                                    |
+| `EntrySubtypeFullPrerefunding`                   | FULL_PREREFUNDING                                |
+| `EntrySubtypePartialPrerefunding`                | PARTIAL_PREREFUNDING                             |
+| `EntrySubtypePartialDefeasance`                  | PARTIAL_DEFEASANCE                               |
+| `EntrySubtypeSelfTender`                         | SELF_TENDER                                      |

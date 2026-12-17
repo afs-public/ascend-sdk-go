@@ -16,3 +16,4 @@ The mechanism by which funds were deposited
 | `EntryDepositTypeIct`                             | ICT                                               |
 | `EntryDepositTypeJournal`                         | JOURNAL                                           |
 | `EntryDepositTypeExternalAch`                     | EXTERNAL_ACH                                      |
+| `EntryDepositTypeHoldingsGroup`                   | HOLDINGS_GROUP                                    |

@@ -117,9 +117,11 @@ type LegalNaturalPersonUpdate struct {
 	PoliticallyExposedImmediateFamilyNames []string `json:"politically_exposed_immediate_family_names,omitempty"`
 	// A Party's self-disclosed list of named politically exposed organizations they are personally associated with.
 	PoliticallyExposedOrganization *string `json:"politically_exposed_organization,omitempty"`
+	// Describes the origins of the person's accumulated assets for KYC purposes; Each entry names one source category with an optional elaboration; For foreign persons, `natural_person_fdd` also captures this as free text
+	SourcesOfWealth []FinancialSourceUpdate `json:"sources_of_wealth,omitempty"`
 	// Boolean indicator whether the LNP is subject to backup withholding. By default, this is set to `false`.
 	SubjectToBackupWithholding *bool `json:"subject_to_backup_withholding,omitempty"`
-	// The full U.S. tax ID for a related person; Must be provided with `ITIN` or `SSN` tax ID type
+	// The full U.S. tax ID for a related person; Must be provided with `ITIN` or `SSN` tax ID type; Required when `tax_profile.irs_form_type` is `W_9`, otherwise optional; Input only - this field is omitted from all responses; reads return `tax_id_last_four` instead.
 	TaxID *string `json:"tax_id,omitempty"`
 	// The nature of the U.S. Tax ID indicated in the related tax_id field; Examples include ITIN, SSN, EIN.
 	TaxIDType *LegalNaturalPersonUpdateTaxIDType `json:"tax_id_type,omitempty"`
@@ -314,6 +316,13 @@ func (o *LegalNaturalPersonUpdate) GetPoliticallyExposedOrganization() *string {
 		return nil
 	}
 	return o.PoliticallyExposedOrganization
+}
+
+func (o *LegalNaturalPersonUpdate) GetSourcesOfWealth() []FinancialSourceUpdate {
+	if o == nil {
+		return nil
+	}
+	return o.SourcesOfWealth
 }
 
 func (o *LegalNaturalPersonUpdate) GetSubjectToBackupWithholding() *bool {

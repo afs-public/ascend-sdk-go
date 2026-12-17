@@ -20,6 +20,8 @@ func (e EmploymentStatus) ToPointer() *EmploymentStatus {
 
 // EmploymentCreate - Object containing information pertaining to a investor's current employer including the name, address, and duration of employment.
 type EmploymentCreate struct {
+	// The Standard Industrial Classification (SIC) division of the industry the person works or worked in; May accompany any `employment_status`; Distinct from `LegalEntity.business_industrial_classification`, which classifies a legal entity on the same account
+	BusinessIndustrialClassification *AccountsEmploymentCreateBusinessIndustrialClassification `json:"business_industrial_classification,omitempty"`
 	// The business name of an investor's employer.
 	Employer *string `json:"employer,omitempty"`
 	// Represents a postal address, e.g. for postal delivery or payments addresses. Given a postal address, a postal service can deliver items to a premise, P.O. Box or similar. It is not intended to model geographical locations (roads, towns, mountains).
@@ -44,6 +46,13 @@ type EmploymentCreate struct {
 	//   - `EMPLOYED`
 	//   - `SELF_EMPLOYED`
 	StartYear *int `json:"start_year,omitempty"`
+}
+
+func (o *EmploymentCreate) GetBusinessIndustrialClassification() *AccountsEmploymentCreateBusinessIndustrialClassification {
+	if o == nil {
+		return nil
+	}
+	return o.BusinessIndustrialClassification
 }
 
 func (o *EmploymentCreate) GetEmployer() *string {

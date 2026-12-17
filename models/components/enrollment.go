@@ -1407,6 +1407,46 @@ func (o *FuturesEnrollmentMetadata) GetUnderstandLossBeyondFunds() *bool {
 	return o.UnderstandLossBeyondFunds
 }
 
+// HoldingsGroupEnrollmentMetadata - Metadata for the REGISTRATION_HOLDINGS_GROUP enrollment type
+type HoldingsGroupEnrollmentMetadata struct {
+	// The country of residence of the account holder for tax purposes. ISO 3166-1 alpha-2 format.
+	LegalTaxRegionCode *string `json:"legal_tax_region_code,omitempty"`
+	// Indicates whether the investor is claiming treaty benefits for reduced tax withholding rates.
+	TreatyBenefitsRequested *bool `json:"treaty_benefits_requested,omitempty"`
+	// The treaty country to be used for tax withholding calculations. ISO 3166-1 alpha-2 format.
+	TreatyRegionCode *string `json:"treaty_region_code,omitempty"`
+	// Indicates whether the account holder has a valid W-8 certification on file for tax treaty purposes.
+	W8Certified *bool `json:"w8_certified,omitempty"`
+}
+
+func (o *HoldingsGroupEnrollmentMetadata) GetLegalTaxRegionCode() *string {
+	if o == nil {
+		return nil
+	}
+	return o.LegalTaxRegionCode
+}
+
+func (o *HoldingsGroupEnrollmentMetadata) GetTreatyBenefitsRequested() *bool {
+	if o == nil {
+		return nil
+	}
+	return o.TreatyBenefitsRequested
+}
+
+func (o *HoldingsGroupEnrollmentMetadata) GetTreatyRegionCode() *string {
+	if o == nil {
+		return nil
+	}
+	return o.TreatyRegionCode
+}
+
+func (o *HoldingsGroupEnrollmentMetadata) GetW8Certified() *bool {
+	if o == nil {
+		return nil
+	}
+	return o.W8Certified
+}
+
 // EnrollmentIndividualEnrollmentMetadataDividendReinvestmentPlan - Option to auto-enroll in Dividend Reinvestment; defaults to DIVIDEND_REINVESTMENT_ENROLL
 type EnrollmentIndividualEnrollmentMetadataDividendReinvestmentPlan string
 
@@ -2566,6 +2606,7 @@ const (
 	EnrollmentOperatingPurposeSettlement                    EnrollmentOperatingPurpose = "SETTLEMENT"
 	EnrollmentOperatingPurposeTransferLocation              EnrollmentOperatingPurpose = "TRANSFER_LOCATION"
 	EnrollmentOperatingPurposeControlDepository             EnrollmentOperatingPurpose = "CONTROL_DEPOSITORY"
+	EnrollmentOperatingPurposeAveragePrice                  EnrollmentOperatingPurpose = "AVERAGE_PRICE"
 )
 
 func (e EnrollmentOperatingPurpose) ToPointer() *EnrollmentOperatingPurpose {
@@ -2675,7 +2716,7 @@ func (o *TaxWithholdingMetadata) GetWithholdingType() *EnrollmentWithholdingType
 type OperatingEnrollmentMetadata struct {
 	// The purpose of the operating account.
 	OperatingPurpose *EnrollmentOperatingPurpose `json:"operating_purpose,omitempty"`
-	// Indicates whether the depository is foreign (true) or domestic (false). Used for CONTROL_DEPOSITORY operating purpose to determine FINRA COA code.
+	// Indicates whether the depository or settlement entity is foreign (true) or domestic (false). Used for CONTROL_DEPOSITORY, SAFEKEEPING_BOOK_ENTITY_DOMESTIC, and SETTLEMENT operating purposes to determine FINRA COA code. For firm SETTLEMENT accounts, when firm-coa-derivation-phase1 is enabled, true selects FINRA COA 57 (foreign); false, including an omitted value, selects FINRA COA 56 (domestic).
 	RepresentsForeignEntity *bool `json:"represents_foreign_entity,omitempty"`
 	// Optional subtitle for the operating purpose
 	Subtitle *string `json:"subtitle,omitempty"`
@@ -3448,6 +3489,7 @@ const (
 	EnrollmentType1RegistrationFutures                   EnrollmentType1 = "REGISTRATION_FUTURES"
 	EnrollmentType1EventContractsKalshi                  EnrollmentType1 = "EVENT_CONTRACTS_KALSHI"
 	EnrollmentType1RegistrationCustodialIraRoth          EnrollmentType1 = "REGISTRATION_CUSTODIAL_IRA_ROTH"
+	EnrollmentType1RegistrationHoldingsGroup             EnrollmentType1 = "REGISTRATION_HOLDINGS_GROUP"
 )
 
 func (e EnrollmentType1) ToPointer() *EnrollmentType1 {
@@ -3502,6 +3544,8 @@ type Enrollment struct {
 	FpslEnrollmentMetadata *FpslEnrollmentMetadata `json:"fpsl_enrollment_metadata,omitempty"`
 	// Metadata for the REGISTRATION_FUTURES enrollment type
 	FuturesEnrollmentMetadata *FuturesEnrollmentMetadata `json:"futures_enrollment_metadata,omitempty"`
+	// Metadata for the REGISTRATION_HOLDINGS_GROUP enrollment type
+	HoldingsGroupEnrollmentMetadata *HoldingsGroupEnrollmentMetadata `json:"holdings_group_enrollment_metadata,omitempty"`
 	// Metadata for the REGISTRATION_INDIVIDUAL enrollment type
 	IndividualEnrollmentMetadata *IndividualEnrollmentMetadata `json:"individual_enrollment_metadata,omitempty"`
 	// Metadata for the REGISTRATION_IRA_BENEFICIARY_ROTH and REGISTRATION_IRA_BENEFICIARY_TRADITIONAL enrollment type
@@ -3534,7 +3578,7 @@ type Enrollment struct {
 	OrdersOptionsTradingEnrollmentMetadata *OrdersOptionsTradingEnrollmentMetadata `json:"orders_options_trading_enrollment_metadata,omitempty"`
 	// Metadata for the REGISTRATION_PARTNERSHIP enrollment type
 	PartnershipEnrollmentMetadata *PartnershipEnrollmentMetadata `json:"partnership_enrollment_metadata,omitempty"`
-	// The ULID is associated with the approver of a given enrollment. The approver you create will contain the CRD Number issued to the person by FINRA. As an RIA, you should use the ULID associated with Apex's approver.
+	// The ULID is associated with the approver of a given enrollment. The approver you create will contain the CRD Number issued to the person by FINRA. As an RIA, you should use the ULID associated with Apex's approver. Required unless broker-dealer account review is enabled for your correspondent. In that case this field must not be sent and fails with INVALID_ARGUMENT; the approver is recorded on the review decision (DecideReview) instead.
 	PrincipalApproverID *string `json:"principal_approver_id,omitempty"`
 	// Metadata for the REGISTRATION_SOLE_PROPRIETORSHIP enrollment type
 	SoleProprietorshipEnrollmentMetadata *SoleProprietorshipEnrollmentMetadata `json:"sole_proprietorship_enrollment_metadata,omitempty"`
@@ -3643,6 +3687,13 @@ func (o *Enrollment) GetFuturesEnrollmentMetadata() *FuturesEnrollmentMetadata {
 		return nil
 	}
 	return o.FuturesEnrollmentMetadata
+}
+
+func (o *Enrollment) GetHoldingsGroupEnrollmentMetadata() *HoldingsGroupEnrollmentMetadata {
+	if o == nil {
+		return nil
+	}
+	return o.HoldingsGroupEnrollmentMetadata
 }
 
 func (o *Enrollment) GetIndividualEnrollmentMetadata() *IndividualEnrollmentMetadata {

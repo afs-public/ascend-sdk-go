@@ -10,3 +10,4 @@ the type of tender offer
 | `TenderOfferTypeTenderOfferTypeUnspecified` | TENDER_OFFER_TYPE_UNSPECIFIED               |
 | `TenderOfferTypeOddLotTender`               | ODD_LOT_TENDER                              |
 | `TenderOfferTypeDutchAuction`               | DUTCH_AUCTION                               |
+| `TenderOfferTypeSelfTender`                 | SELF_TENDER                                 |

@@ -15,7 +15,7 @@ func (o *CurrentPrice) GetValue() *string {
 	return o.Value
 }
 
-// AlternativeInvestmentMailingAddress - The issuer’s mailing address.
+// AlternativeInvestmentMailingAddress - The issuer’s mailing address. Only address_lines, locality (city), administrative_area (state), and postal_code are populated; other PostalAddress fields are not set.
 type AlternativeInvestmentMailingAddress struct {
 	// Unstructured address lines describing the lower levels of an address.
 	//
@@ -130,7 +130,7 @@ func (o *AlternativeInvestmentMailingAddress) GetSublocality() *string {
 	return o.Sublocality
 }
 
-// PhysicalAddress - The issuer’s physical address.
+// PhysicalAddress - The issuer’s physical address. Only address_lines, locality (city), administrative_area (state), and postal_code are populated; other PostalAddress fields are not set.
 type PhysicalAddress struct {
 	// Unstructured address lines describing the lower levels of an address.
 	//
@@ -289,13 +289,13 @@ type Issuer struct {
 	IncorporatedAdministrativeArea *string `json:"incorporated_administrative_area,omitempty"`
 	// The issuer’s region of incorporation.
 	IncorporatedRegionCode *string `json:"incorporated_region_code,omitempty"`
-	// The issuer’s mailing address.
+	// The issuer’s mailing address. Only address_lines, locality (city), administrative_area (state), and postal_code are populated; other PostalAddress fields are not set.
 	MailingAddress *AlternativeInvestmentMailingAddress `json:"mailing_address,omitempty"`
 	// The issuer’s Manager CRDs.
 	ManagerCrds []string `json:"manager_crds,omitempty"`
 	// The issuer’s phone numbers.
 	PhoneNumbers []PhoneNumber `json:"phone_numbers,omitempty"`
-	// The issuer’s physical address.
+	// The issuer’s physical address. Only address_lines, locality (city), administrative_area (state), and postal_code are populated; other PostalAddress fields are not set.
 	PhysicalAddress *PhysicalAddress `json:"physical_address,omitempty"`
 	// The issuer’s registration type.
 	RegistrationType *AlternativeInvestmentRegistrationType `json:"registration_type,omitempty"`
@@ -421,7 +421,7 @@ func (o *PerShareFeeAmount) GetValue() *string {
 	return o.Value
 }
 
-// RecordState - Indicates the current state of the asset record.  The record state identifies which record types the asset allows.
+// RecordState - Indicates the current state of the asset record. The record state identifies which record types the asset allows.
 type RecordState string
 
 const (
@@ -470,22 +470,23 @@ func (e AlternativeInvestmentState) ToPointer() *AlternativeInvestmentState {
 type Strategy string
 
 const (
-	StrategyStrategyUnspecified Strategy = "STRATEGY_UNSPECIFIED"
-	StrategyMergerArbitrage     Strategy = "MERGER_ARBITRAGE"
-	StrategyActivist            Strategy = "ACTIVIST"
-	StrategyMacro               Strategy = "MACRO"
-	StrategyGlobalMacro         Strategy = "GLOBAL_MACRO"
-	StrategyLongShort           Strategy = "LONG_SHORT"
-	StrategyMarketNeutral       Strategy = "MARKET_NEUTRAL"
-	StrategyDedicatedShort      Strategy = "DEDICATED_SHORT"
-	StrategyFixedIncome         Strategy = "FIXED_INCOME"
-	StrategyEquityHedge         Strategy = "EQUITY_HEDGE"
-	StrategyRelativeValue       Strategy = "RELATIVE_VALUE"
-	StrategyEventDriven         Strategy = "EVENT_DRIVEN"
-	StrategyVariableEquity      Strategy = "VARIABLE_EQUITY"
-	StrategyCommodityTrading    Strategy = "COMMODITY_TRADING"
-	StrategyCtaManagedFutures   Strategy = "CTA_MANAGED_FUTURES"
-	StrategyOther               Strategy = "OTHER"
+	StrategyStrategyUnspecified  Strategy = "STRATEGY_UNSPECIFIED"
+	StrategyMergerArbitrage      Strategy = "MERGER_ARBITRAGE"
+	StrategyActivist             Strategy = "ACTIVIST"
+	StrategyMacro                Strategy = "MACRO"
+	StrategyGlobalMacro          Strategy = "GLOBAL_MACRO"
+	StrategyLongShort            Strategy = "LONG_SHORT"
+	StrategyMarketNeutral        Strategy = "MARKET_NEUTRAL"
+	StrategyDedicatedShort       Strategy = "DEDICATED_SHORT"
+	StrategyFixedIncome          Strategy = "FIXED_INCOME"
+	StrategyEquityHedge          Strategy = "EQUITY_HEDGE"
+	StrategyRelativeValue        Strategy = "RELATIVE_VALUE"
+	StrategyEventDriven          Strategy = "EVENT_DRIVEN"
+	StrategyVariableEquity       Strategy = "VARIABLE_EQUITY"
+	StrategyCommodityTrading     Strategy = "COMMODITY_TRADING"
+	StrategyCtaManagedFutures    Strategy = "CTA_MANAGED_FUTURES"
+	StrategyOther                Strategy = "OTHER"
+	StrategyDistressedSecurities Strategy = "DISTRESSED_SECURITIES"
 )
 
 func (e Strategy) ToPointer() *Strategy {
@@ -577,15 +578,21 @@ func (e AlternativeInvestmentType) ToPointer() *AlternativeInvestmentType {
 type AlternativeInvestment struct {
 	// The ID of the alternative asset specified in the request.
 	AssetID *string `json:"asset_id,omitempty"`
-	// Indicates whether the asset allows cash distributions.   If `TRUE` the alternative order request can specify `CASH` as the `distribution type`.
+	// Indicates whether the asset allows cash distributions.
+	//
+	//  If `TRUE` the alternative order request can specify `CASH` as the `distribution type`.
 	CashDistributionAllowed *bool `json:"cash_distribution_allowed,omitempty"`
 	// The current price of one unit of the asset in USD.
 	CurrentPrice *CurrentPrice `json:"current_price,omitempty"`
 	// The CUSIP of the asset. It is a nine-character alphanumeric identifier used to uniquely identify securities, particularly in the United States and Canada.
 	//
-	//  A true CUSIP consists of:  - A six-character identifier for the issuer (company, municipality, etc.). - A two-character identifier for the type of security (equity, debt, etc.) and the specific issue within the issuer.  - A single check digit.
+	//  A true CUSIP consists of:
+	//  - A six-character identifier for the issuer (company, municipality, etc.).
+	//  - A two-character identifier for the type of security (equity, debt, etc.) and the specific issue within the issuer.
+	//  - A single check digit.
 	//
-	//  Many alternative investments assets do not have a true CUSIP.  In such cases, the system generates a synthetic CUSIP when the asset is created.
+	//  Many alternative investments assets do not have a true CUSIP.
+	//  In such cases, the system generates a synthetic CUSIP when the asset is created.
 	Cusip *string `json:"cusip,omitempty"`
 	// A plain-text description of the asset, specified by the issuer.
 	Description *string `json:"description,omitempty"`
@@ -595,7 +602,10 @@ type AlternativeInvestment struct {
 	InitialSubscriptionAllowed *bool `json:"initial_subscription_allowed,omitempty"`
 	// The ISIN of the asset. It is a twelve-character alphanumeric code used to uniquely identify a security globally, as well as facilitate clearing, reporting, and settlement of trades defined by [ISO 6166](https://en.wikipedia.org/wiki/International_Securities_Identification_Number).
 	//
-	//  An ISIN consists of:  - A two-letter country code.  - A nine-character alphanumeric security identifier (National Securities Identifying Number or NSIN). - A single check digit.
+	//  An ISIN consists of:
+	//  - A two-letter country code.
+	//  - A nine-character alphanumeric security identifier (National Securities Identifying Number or NSIN).
+	//  - A single check digit.
 	//
 	//  Not all alternative investment assets have an ISIN.
 	Isin *string `json:"isin,omitempty"`
@@ -611,7 +621,11 @@ type AlternativeInvestment struct {
 	MinimumSubscriptionQuantity *int `json:"minimum_subscription_quantity,omitempty"`
 	// The minimum purchase amount required for subsequent orders of this asset. Value is in USD.
 	MinimumSubsequentSubscriptionAmount *MinimumSubsequentSubscriptionAmount `json:"minimum_subsequent_subscription_amount,omitempty"`
-	// The system-generated resource name of the alternative investment asset.  Format: assets/{asset}/alternativeInvestment   Note that `{asset}` will be the `asset_id` value.
+	// The system-generated resource name of the alternative investment asset.
+	//
+	//  Format: assets/{asset}/alternativeInvestment
+	//
+	//  Note that `{asset}` will be the `asset_id` value.
 	Name *string `json:"name,omitempty"`
 	// Indicates whether non-retirement accounts (ex: individual) are eligible to hold the alternative investment asset. - If `TRUE` then non-retirement accounts are eligible to hold the asset. - If `FALSE` then non-retirement accounts are not eligible to hold the asset.
 	NonRetirementEligible *bool `json:"non_retirement_eligible,omitempty"`
@@ -619,7 +633,7 @@ type AlternativeInvestment struct {
 	PerShareFeeAmount *PerShareFeeAmount `json:"per_share_fee_amount,omitempty"`
 	// The ID of the Pre IPO Company associated with the Alternative Investment. Not all Alternative Investments are associated with a Pre IPO Company.
 	PreIpoCompanyID *string `json:"pre_ipo_company_id,omitempty"`
-	// Indicates the current state of the asset record.  The record state identifies which record types the asset allows.
+	// Indicates the current state of the asset record. The record state identifies which record types the asset allows.
 	RecordState *RecordState `json:"record_state,omitempty"`
 	// Indicates whether the asset is allowed to be redeemed.
 	Redeemable *bool `json:"redeemable,omitempty"`
@@ -629,7 +643,7 @@ type AlternativeInvestment struct {
 	//
 	//  If `TRUE` the alternative order request can specify `REINVESTMENT` as the `distribution type`.
 	ReinvestmentDistributionAllowed *bool `json:"reinvestment_distribution_allowed,omitempty"`
-	// Indicates whether retirement accounts (ex: IRA) are eligible to hold the asset. - If `TRUE` then retirement accounts are eligible to hold the asset.  - If `FALSE` then retirement accounts are not eligible to hold the asset.
+	// Indicates whether retirement accounts (ex: IRA) are eligible to hold the asset. - If `TRUE` then retirement accounts are eligible to hold the asset. - If `FALSE` then retirement accounts are not eligible to hold the asset.
 	RetirementEligible *bool `json:"retirement_eligible,omitempty"`
 	// The asset’s designated share class.
 	ShareClass *string `json:"share_class,omitempty"`

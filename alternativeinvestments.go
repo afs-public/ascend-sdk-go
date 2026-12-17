@@ -31,7 +31,9 @@ func newAlternativeInvestments(rootSDK *SDK, sdkConfig config.SDKConfiguration, 
 }
 
 // ListAlternativeInvestments - List Alternative Investment Assets
-// Retrieves a list of available alternative investment assets and their details.  Replace `{asset_id}` in the endpoint path with a dash to act as a wild card.  Ex:`/trading/v1/assets/-/alternativeInvestments`
+// Retrieves a list of available alternative investment assets and their details. Replace `{asset_id}` in the endpoint path with a dash to act as a wild card.
+//
+//	Ex:`/trading/v1/assets/-/alternativeInvestments`
 func (s *AlternativeInvestments) ListAlternativeInvestments(ctx context.Context, assetID string, pageSize *int, pageToken *string, filter *string, opts ...operations.Option) (*operations.AlternativeInvestmentsListAlternativeInvestmentsResponse, error) {
 	request := operations.AlternativeInvestmentsListAlternativeInvestmentsRequest{
 		AssetID:   assetID,

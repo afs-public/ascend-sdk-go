@@ -6,7 +6,7 @@ package components
 type ListAlternativeInvestmentsResponse struct {
 	// The array of alternative investment assets.
 	AlternativeInvestments []AlternativeInvestment `json:"alternative_investments,omitempty"`
-	// A token that can be sent as the `page_token` query param value to retrieve the next page, when pagination is needed.  If this field is omitted, there are no subsequent pages.
+	// A token that can be sent as the `page_token` query param value to retrieve the next page, when pagination is needed. If this field is omitted, there are no subsequent pages.
 	NextPageToken *string `json:"next_page_token,omitempty"`
 }
 

@@ -9,9 +9,9 @@ import (
 type AlternativeInvestmentsListAlternativeInvestmentsRequest struct {
 	// The asset id.
 	AssetID string `pathParam:"style=simple,explode=false,name=asset_id"`
-	// The maximum number of orders to return.  - Max value =100  - Values above 100 will be coerced to 100.  - If the specified value is greater than the number of orders, the service will return fewer than the specified value.  - If unspecified, at most 100 orders will be returned.
+	// The maximum number of orders to return. - Max value =100 - Values above 100 will be coerced to 100. - If the specified value is greater than the number of orders, the service will return fewer than the specified value. - If unspecified, at most 100 orders will be returned.
 	PageSize *int `queryParam:"style=form,explode=true,name=page_size"`
-	// For pagination, provide the page token, received from a previous `ListAlternativeInvestments` call, to retrieve the subsequent page.  All other parameters provided to `ListAlternativeInvestments` must match the request that provided the page token.
+	// For pagination, provide the page token, received from a previous `ListAlternativeInvestments` call, to retrieve the subsequent page. All other parameters provided to `ListAlternativeInvestments` must match the request that provided the page token.
 	PageToken *string `queryParam:"style=form,explode=true,name=page_token"`
 	// A CEL string to filter results. All fields from the response can be used as filters.
 	//

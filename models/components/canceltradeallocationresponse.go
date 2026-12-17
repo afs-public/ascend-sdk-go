@@ -341,6 +341,8 @@ type CancelTradeAllocationResponseTradeAllocation struct {
 	ClientOrderID *string `json:"client_order_id,omitempty"`
 	// Commission amount of the trade allocation that will only be applied to the to_account_id.
 	CommissionAmount *CancelTradeAllocationResponseCommissionAmount `json:"commission_amount,omitempty"`
+	// The ID of the trade allocation that replaced this one. It is set on the original trade allocation of a finished rebook when that allocation was booked from a stand-in account: the allocation is REBOOKED and its position is on the trade allocation named here. It is empty on every other trade allocation. When a REBOOKED trade allocation booked from a stand-in account has it empty, either the replacement did not book or its ID was not recorded; contact Apex with the request_id of the rebook to find out which.
+	CorrectionTradeAllocationID *string `json:"correction_trade_allocation_id,omitempty"`
 	// Executing broker of the trade allocation.
 	ExecutingBroker *string `json:"executing_broker,omitempty"`
 	// Timestamp of when the trade allocation took place. If settlement_date is not provided, this field will be converted into Eastern Time and used to calculate settlement_date.
@@ -455,6 +457,13 @@ func (o *CancelTradeAllocationResponseTradeAllocation) GetCommissionAmount() *Ca
 		return nil
 	}
 	return o.CommissionAmount
+}
+
+func (o *CancelTradeAllocationResponseTradeAllocation) GetCorrectionTradeAllocationID() *string {
+	if o == nil {
+		return nil
+	}
+	return o.CorrectionTradeAllocationID
 }
 
 func (o *CancelTradeAllocationResponseTradeAllocation) GetExecutingBroker() *string {

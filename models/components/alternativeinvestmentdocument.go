@@ -9,7 +9,6 @@ const (
 	AlternativeInvestmentDocumentTypeTypeUnspecified       AlternativeInvestmentDocumentType = "TYPE_UNSPECIFIED"
 	AlternativeInvestmentDocumentTypeOfferingDocument      AlternativeInvestmentDocumentType = "OFFERING_DOCUMENT"
 	AlternativeInvestmentDocumentTypeSubscriptionAgreement AlternativeInvestmentDocumentType = "SUBSCRIPTION_AGREEMENT"
-	AlternativeInvestmentDocumentTypeK1                    AlternativeInvestmentDocumentType = "K1"
 	AlternativeInvestmentDocumentTypeRiskFactors           AlternativeInvestmentDocumentType = "RISK_FACTORS"
 	AlternativeInvestmentDocumentTypeKeyTerms              AlternativeInvestmentDocumentType = "KEY_TERMS"
 )

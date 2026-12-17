@@ -32,6 +32,7 @@ const (
 	OperatingPurposeSettlement                    OperatingPurpose = "SETTLEMENT"
 	OperatingPurposeTransferLocation              OperatingPurpose = "TRANSFER_LOCATION"
 	OperatingPurposeControlDepository             OperatingPurpose = "CONTROL_DEPOSITORY"
+	OperatingPurposeAveragePrice                  OperatingPurpose = "AVERAGE_PRICE"
 )
 
 func (e OperatingPurpose) ToPointer() *OperatingPurpose {
@@ -42,7 +43,7 @@ func (e OperatingPurpose) ToPointer() *OperatingPurpose {
 type OperatingEnrollmentMetadataCreate struct {
 	// The purpose of the operating account.
 	OperatingPurpose OperatingPurpose `json:"operating_purpose"`
-	// Indicates whether the depository is foreign (true) or domestic (false). Used for CONTROL_DEPOSITORY operating purpose to determine FINRA COA code.
+	// Indicates whether the depository or settlement entity is foreign (true) or domestic (false). Used for CONTROL_DEPOSITORY, SAFEKEEPING_BOOK_ENTITY_DOMESTIC, and SETTLEMENT operating purposes to determine FINRA COA code. For firm SETTLEMENT accounts, when firm-coa-derivation-phase1 is enabled, true selects FINRA COA 57 (foreign); false, including an omitted value, selects FINRA COA 56 (domestic).
 	RepresentsForeignEntity *bool `json:"represents_foreign_entity,omitempty"`
 	// Optional subtitle for the operating purpose
 	Subtitle *string `json:"subtitle,omitempty"`

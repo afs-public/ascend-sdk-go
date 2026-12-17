@@ -18,3 +18,5 @@ Provides more detail on the type of transfer
 | `EntryTransferTypeStockReward`             | STOCK_REWARD                               |
 | `EntryTransferTypeTokenizationTransfer`    | TOKENIZATION_TRANSFER                      |
 | `EntryTransferTypeEscheatment`             | ESCHEATMENT                                |
+| `EntryTransferTypeRetirementJournal`       | RETIREMENT_JOURNAL                         |
+| `EntryTransferTypePositionTransfer`        | POSITION_TRANSFER                          |

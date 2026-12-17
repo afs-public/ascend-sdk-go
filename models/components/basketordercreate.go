@@ -91,7 +91,7 @@ type BasketOrderCreate struct {
 	AssetType BasketOrderCreateAssetType `json:"asset_type"`
 	// User-supplied unique order ID. Cannot be more than 40 characters long.
 	ClientOrderID string `json:"client_order_id"`
-	// Time the order request was received by the client. Must be in the past. Timezone will default to UTC if not provided.
+	// Time the order request was received by the client. Must be in the past. Timezone will default to UTC if not provided. This time is used for CAT reporting and should be provided with at least millisecond precision.
 	ClientOrderReceivedTime *time.Time `json:"client_order_received_time,omitempty"`
 	// Defaults to "USD". Only "USD" is supported. Full list of currency codes is defined at: https://en.wikipedia.org/wiki/ISO_4217
 	CurrencyCode *string `json:"currency_code,omitempty"`
